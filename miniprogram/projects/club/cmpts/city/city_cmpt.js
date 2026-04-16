@@ -24,7 +24,7 @@ Component({
 		},
 		defaultCity: {
 			type: String,
-			value: '北京'
+			value: '上海'
 		},
 		showCityList: {
 			type: Boolean,

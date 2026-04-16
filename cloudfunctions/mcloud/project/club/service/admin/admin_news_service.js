@@ -1,13 +1,14 @@
 /**
  * Notes: 资讯后台管理
  * Ver : CCMiniCloud Framework 2.0.1 ALL RIGHTS RESERVED BY cclinux0730 (wechat)
- * Date: 2021-07-11 07:48:00 
+ * Date: 2021-07-11 07:48:00
  */
 
 const BaseProjectAdminService = require('./base_project_admin_service.js');
 const dataUtil = require('../../../../framework/utils/data_util.js');
 const util = require('../../../../framework/utils/util.js');
 const cloudUtil = require('../../../../framework/cloud/cloud_util.js');
+const timeUtil = require('../../../../framework/utils/time_util.js');
 
 const NewsModel = require('../../model/news_model.js');
 
@@ -24,10 +25,22 @@ class AdminNewsService extends BaseProjectAdminService {
 		forms
 	}) {
 
+		// 组装数据
+		let data = {
+			NEWS_TITLE: title,
+			NEWS_CATE_ID: cateId,
+			NEWS_CATE_NAME: cateName,
+			NEWS_ORDER: order,
+			NEWS_DESC: desc,
+			NEWS_FORMS: forms,
+			NEWS_OBJ: dataUtil.dbForms2Obj(forms),
+			NEWS_STATUS: NewsModel.STATUS.COMM, // 默认状态为正常
+		};
 
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 插入数据库
+		let id = await NewsModel.insert(data);
 
-
+		return { id };
 	}
 
 	/**获取资讯信息 */
@@ -48,8 +61,43 @@ class AdminNewsService extends BaseProjectAdminService {
 		id,
 		hasImageForms
 	}) {
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 查询资讯是否存在
+		let where = {
+			_id: id
+		};
+		let news = await NewsModel.getOne(where, 'NEWS_FORMS');
+		if (!news) {
+			this.AppError('资讯不存在');
+		}
 
+		// 合并图片表单数据
+		let forms = news.NEWS_FORMS;
+		let newForms = [];
+
+		// 保留非图片字段
+		for (let k = 0; k < forms.length; k++) {
+			let isImageField = false;
+			for (let j = 0; j < hasImageForms.length; j++) {
+				if (forms[k].mark == hasImageForms[j].mark) {
+					isImageField = true;
+					break;
+				}
+			}
+			if (!isImageField) {
+				newForms.push(forms[k]);
+			}
+		}
+
+		// 添加新的图片字段
+		newForms = newForms.concat(hasImageForms);
+
+		// 更新数据
+		let data = {
+			NEWS_FORMS: newForms,
+			NEWS_OBJ: dataUtil.dbForms2Obj(newForms)
+		};
+
+		await NewsModel.edit(id, data);
 	}
 
 
@@ -62,8 +110,21 @@ class AdminNewsService extends BaseProjectAdminService {
 		content // 富文本数组
 	}) {
 
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 查询资讯是否存在
+		let where = {
+			_id: id
+		};
+		let news = await NewsModel.getOne(where);
+		if (!news) {
+			this.AppError('资讯不存在');
+		}
 
+		// 更新富文本内容
+		await NewsModel.edit(id, {
+			NEWS_CONTENT: content
+		});
+
+		return content;
 	}
 
 	/**
@@ -75,8 +136,21 @@ class AdminNewsService extends BaseProjectAdminService {
 		imgList // 图片数组
 	}) {
 
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 查询资讯是否存在
+		let where = {
+			_id: id
+		};
+		let news = await NewsModel.getOne(where);
+		if (!news) {
+			this.AppError('资讯不存在');
+		}
 
+		// 更新封面图片
+		await NewsModel.edit(id, {
+			NEWS_PIC: imgList
+		});
+
+		return imgList;
 	}
 
 
@@ -91,8 +165,45 @@ class AdminNewsService extends BaseProjectAdminService {
 		forms
 	}) {
 
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 查询资讯是否存在
+		let where = {
+			_id: id
+		};
+		let news = await NewsModel.getOne(where);
+		if (!news) {
+			this.AppError('资讯不存在');
+		}
 
+		// 组装更新数据
+		let data = {
+			NEWS_TITLE: title,
+			NEWS_CATE_ID: cateId,
+			NEWS_CATE_NAME: cateName,
+			NEWS_ORDER: order,
+			NEWS_DESC: desc,
+			NEWS_FORMS: forms,
+			NEWS_OBJ: dataUtil.dbForms2Obj(forms),
+		};
+
+		// 更新数据库
+		await NewsModel.edit(id, data);
+
+		return { id };
+	}
+
+	/**删除资讯 */
+	async delNews(id) {
+		// 查询资讯是否存在
+		let where = {
+			_id: id
+		};
+		let news = await NewsModel.getOne(where);
+		if (!news) {
+			this.AppError('资讯不存在');
+		}
+
+		// 删除资讯
+		await NewsModel.del(where);
 	}
 
 	/**取得资讯分页列表 */

@@ -1,8 +1,13 @@
+<!-- 背景图片容器 -->
+<view class="background-container">
+	<image src="../../../../images/cover.jpg" mode="aspectFill"></image>
+</view>
+
 <view class="main-admin bg-admin">
 
 	<view class="login shadow">
 
-		<view class=pic"><text class="icon-settingsfill text-green"></text></view>
+		<view class=pic"><text class="icon-settingsfill text-black"></text></view>
 		<view class="hint">后台管理系统</view>
 
 		<view class="form-group margin-top">

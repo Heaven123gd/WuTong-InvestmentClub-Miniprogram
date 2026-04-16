@@ -62,7 +62,7 @@ class AdminActivityController extends BaseProjectAdminController {
 		let input = this.validateData(rules);
 
 		let service = new AdminActivityService();
-		return await service.statusActivity(input.id, input.status);
+		return await service.statusActivity(input.id, input.status, '', true);
 
 	}
 
@@ -174,7 +174,7 @@ class AdminActivityController extends BaseProjectAdminController {
 
 		let service = new AdminActivityService();
 
-		let result = await service.insertActivity('', input);
+		let result = await service.insertActivity('', true, input);
 
 		this.logOther('添加了活动《' + input.title + '》');
 
@@ -218,7 +218,7 @@ class AdminActivityController extends BaseProjectAdminController {
 		await contentCheck.checkTextMultiAdmin(input);
 
 		let service = new AdminActivityService();
-		let result = service.editActivity('', input);
+		let result = await service.editActivity('', true, input);
 
 		if (this._admin)
 			this.logOther('修改了活动《' + input.title + '》');

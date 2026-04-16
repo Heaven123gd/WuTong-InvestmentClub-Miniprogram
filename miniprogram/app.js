@@ -36,3 +36,16 @@ App({
 	}, 
 	 
 })
+
+// {
+// 	"pagePath": "projects/club/pages/ai_qa/index/ai_qa_index",
+// 	"text": "AI",
+// 	"iconPath": "/projects/club/images/tabbar/AI.png",
+// 	"selectedIconPath": "/projects/club/images/tabbar/AI_cur.png"
+// },
+// {
+// 	"pagePath": "projects/club/pages/activity_client/add/activity_add",
+// 	"text": "发起",
+// 	"iconPath": "/projects/club/images/tabbar/add.png",
+// 	"selectedIconPath": "/projects/club/images/tabbar/add_cur.png"
+// },

@@ -5,8 +5,12 @@
 	</view>
 	<view class="form-group padding-top-s" wx:elif="{{userRegCheck && user.USER_STATUS==0}}">
 		<view class="hint-desc text-orange"><text class="icon-notice"></text>您的注册资料已经提交，请耐心等待审核~</view>
-	</view> 
+	</view>
 
+	<!-- 必填字段提示 -->
+	<view class="hint-desc text-grey padding-bottom-s" style="padding-top: 20rpx;">
+		<text class="icon-info margin-right-xs"></text>注册小程序必须的信息，请如实填写，我们将会仔细核实。
+	</view>
 
 	<view class="form-group">
 		<view class="title must">昵称</view>
@@ -19,22 +23,33 @@
 		<input wx:if="{{!mobileCheck}}" placeholder="填写您的手机号码" placeholder-class="phc" model:value="{{formMobile}}" maxlength="11"></input>
 
 		<block wx:else>
-			<view class="mobile">{{formMobile||'未填写'}}</view>
-			<button open-type="getPhoneNumber" bindgetphonenumber="bindGetPhoneNumber" class="btn phone-button"><text wx:if="{{!formMobile}}">一键填写手机号</text><text wx:else>一键修改手机号</text></button>
+			<view class="mobile">{{formMobile||'请您选择与微信绑定的手机号'}}</view>
+			<button open-type="getPhoneNumber" bindgetphonenumber="bindGetPhoneNumber" class="btn phone-button"><text wx:if="{{!formMobile}}">获取</text><text wx:else>修改</text></button>
 		</block>
 	</view>
 	<view wx:if="{{formMobileFocus}}" class="hint-desc error">{{formMobileFocus}}</view>
 
 	<button class="clearbtn form-group" style="padding: 1rpx 30rpx;min-height: 150rpx;" open-type="chooseAvatar" bind:chooseavatar="bindPicTap">
 		<view class="title must">头像 <text class="text-grey" style="font-size: 24rpx;">(点击上传)</text></view>
-		<image wx:if="{{formPic}}" class="avatar loading" mode="aspectFill" src="{{formPic}}"></image> 
+		<image wx:if="{{formPic}}" class="avatar loading" mode="aspectFill" src="{{formPic}}"></image>
 		<text wx:else class="icon-cameraadd text-grey" style="font-size: 60rpx;"></text>
 	</button>
 	<view wx:if="{{formPicFocus}}" class="hint-desc error">{{formPicFocus}}</view>
 
+	<!-- 必填的动态表单字段 -->
+	<cmpt-form-show id="cmpt-form" mark="cmpt-form" isCacheMatch="{{false}}" fields="{{fields}}" forms="{{formForms}}" isDefMatch="{{isEdit?false:true}}">
+	</cmpt-form-show>
+
 </view>
 
+<!-- 选填字段表单框 -->
 <view class="form-box shadow-project card-project margin-top-xs">
-	<cmpt-form-show id="cmpt-form" mark="cmpt-form" isCacheMatch="{{false}}" fields="{{fields}}" forms="{{formForms}}" isDefMatch="{{isEdit?false:true}}">
+	<!-- 选填字段提示 -->
+	<view class="hint-desc text-grey padding-bottom-s" style="padding-top: 20rpx;">
+		<text class="icon-info margin-right-xs"></text>为了帮助我们更好地了解会员情况，以开展的相应活动，请认真填写
+	</view>
+
+	<!-- 选填的动态表单字段 -->
+	<cmpt-form-show id="cmpt-form-optional" mark="cmpt-form-optional" isCacheMatch="{{false}}" fields="{{fieldsOptional}}" forms="{{formFormsOptional}}" isDefMatch="{{isEdit?false:true}}">
 	</cmpt-form-show>
 </view>

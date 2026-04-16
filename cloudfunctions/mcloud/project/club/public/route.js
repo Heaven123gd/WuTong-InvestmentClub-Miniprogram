@@ -133,4 +133,40 @@ module.exports = {
 	'client/activity_join_data_export': 'admin/client_activity_controller@activityJoinDataExport',
 	'client/activity_join_data_del': 'admin/client_activity_controller@activityJoinDataDel',
 
+	// 积分
+	'points/get_user_points': 'points_controller@getUserPoints',
+	'points/get_points_history': 'points_controller@getUserPointsHistory',
+	'points/get_points_stats': 'points_controller@getUserPointsStats',
+	'points/get_points_rank': 'points_controller@getPointsRank',
+	'points/get_user_rank': 'points_controller@getUserRank',
+
+	// AI问答（旧版 - 保留兼容）
+	'ai_qa/ask': 'ai_qa_controller@askQuestion',
+	'ai_qa/my_list': 'ai_qa_controller@getMyQaList',
+	'ai_qa/detail': 'ai_qa_controller@getQaDetail',
+	'ai_qa/toggle_fav': 'ai_qa_controller@toggleFav',
+	'ai_qa/rate': 'ai_qa_controller@rateQa',
+	'ai_qa/del': 'ai_qa_controller@delQa',
+	'ai_qa/quota': 'ai_qa_controller@getRemainingQuota',
+
+	// AI会话（新版 - 基于会话模式）
+	'ai_conversation/create': 'ai_conversation_controller@createConversation',
+	'ai_conversation/my_list': 'ai_conversation_controller@getMyConversations',
+	'ai_conversation/detail': 'ai_conversation_controller@getConversationDetail',
+	'ai_conversation/delete': 'ai_conversation_controller@deleteConversation',
+	'ai_conversation/update_title': 'ai_conversation_controller@updateConversationTitle',
+	'ai_conversation/save_user_message': 'ai_conversation_controller@saveUserMessage',
+	'ai_conversation/save_assistant_message': 'ai_conversation_controller@saveAssistantMessage',
+	'ai_conversation/get_messages': 'ai_conversation_controller@getConversationMessages',
+	'ai_conversation/delete_message': 'ai_conversation_controller@deleteMessage',
+
+	// 管理员AI问答
+	'admin/ai_qa_list': 'admin/admin_ai_qa_controller@getAdminQaList',
+	'admin/ai_qa_detail': 'admin/admin_ai_qa_controller@getAdminQaDetail',
+	'admin/ai_qa_del': 'admin/admin_ai_qa_controller@delQa#demo',
+	'admin/ai_qa_status': 'admin/admin_ai_qa_controller@statusQa#demo',
+	'admin/ai_qa_stat': 'admin/admin_ai_qa_controller@getStatData',
+	'admin/ai_qa_hot': 'admin/admin_ai_qa_controller@getHotQuestions',
+	'admin/ai_qa_trend': 'admin/admin_ai_qa_controller@getDailyTrend',
+
 }

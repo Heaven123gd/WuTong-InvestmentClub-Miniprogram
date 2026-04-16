@@ -1,0 +1,90 @@
+<view class="main {{skin.IS_SUB?'sub-margin-bottom':''}}">
+
+	<!-- 积分统计卡片 -->
+	<view class="points-card padding-project">
+		<view class="card-inner card-project shadow-project">
+			<view class="points-display">
+				<view class="points-label">我的积分</view>
+				<view class="points-value">{{points}}</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 积分规则卡片 -->
+	<view class="rules-card padding-project">
+		<view class="card-inner card-project shadow-project">
+			<view class="rules-title">
+				<text class="title-text">积分规则</text>
+			</view>
+			<view class="rules-content">
+				<view class="rule-item">
+					<view class="rule-icon">🎯</view>
+					<view class="rule-text">
+						<view class="rule-name">积分获得方式</view>
+						<view class="rule-desc">1️⃣ 参加活动并签到成功，每次获得 10 积分</view>
+						<view class="rule-desc">2️⃣ 进行知识分享（如主讲沙龙）、资源对接（如项目引荐），每次获得 30 积分</view>
+					</view>
+				</view>
+				<view class="rule-item">
+					<view class="rule-icon">💰</view>
+					<view class="rule-text">
+						<view class="rule-name">积分用途</view>
+						<view class="rule-desc">1️⃣ 高积分的会员可以优先参与我们更加名额更加稀缺的活动</view>
+						<view class="rule-desc">2️⃣ 优先获得晋升为核心理事的通道</view>
+						
+					</view>
+				</view>
+				<view class="rule-item">
+					<view class="rule-icon">🧾</view>
+					<view class="rule-text">
+						<view class="rule-name">积分统计</view>
+						<view class="rule-desc">下方显示您的所有积分变动记录</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 积分历史列表 -->
+	<view class="history-section padding-project">
+		<view class="section-title">积分变动记录</view>
+		
+		<view wx:if="{{list.length > 0}}" class="history-list">
+			<view wx:for="{{list}}" wx:key="index" class="history-item card-project shadow-project">
+				<view class="item-left">
+					<view class="item-type">{{item.POINTS_HISTORY_TYPE_STR}}</view>
+					<view class="item-reason">{{item.POINTS_HISTORY_REASON}}</view>
+					<view class="item-time">{{item.POINTS_HISTORY_ADD_TIME_STR}}</view>
+				</view>
+				<view class="item-right">
+					<view class="item-points" style="color: {{item.POINTS_HISTORY_POINTS > 0 ? '#4CAF50' : '#f44336'}}">
+						{{item.POINTS_HISTORY_POINTS > 0 ? '+' : ''}}{{item.POINTS_HISTORY_POINTS}}
+					</view>
+				</view>
+			</view>
+		</view>
+
+		<view wx:else class="empty-state">
+			<view class="empty-icon">
+				<text class="icon-empty"></text>
+			</view>
+			<view class="empty-text">暂无积分变动记录</view>
+		</view>
+
+		<!-- 加载更多 -->
+		<view wx:if="{{!noMore && list.length > 0}}" class="load-more">
+			<view wx:if="{{loading}}" class="loading">
+				<text class="icon-loading"></text>
+				加载中...
+			</view>
+			<view wx:else class="load-text">上拉加载更多</view>
+		</view>
+	</view>
+
+</view>
+
+<block wx:if="{{skin.IS_SUB}}">
+	<import src="../../tpls/menu_tpl.wxml" />
+	<template is="menuTpl" data="{{curMenu:'my_index',returnHome:false}}" />
+</block>
+

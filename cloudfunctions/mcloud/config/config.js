@@ -1,7 +1,7 @@
 module.exports = {
 
 	//### 环境相关 
-	CLOUD_ID: 'cloud1-2g9t9ngu69ca0a59', //你的云环境id   
+	CLOUD_ID: 'cloud1-7gu6mrzg3557a4e5', //你的云环境id   
 
 	// ##################################################################   
 	COLLECTION_PRFIX: 'bx_',

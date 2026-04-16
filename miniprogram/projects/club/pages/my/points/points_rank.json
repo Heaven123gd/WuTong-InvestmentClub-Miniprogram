@@ -1,0 +1,9 @@
+{
+	"navigationBarTitleText": "积分排行榜",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
+	"backgroundColor": "#F5F7F9",
+	"enablePullDownRefresh": true,
+	"backgroundTextStyle": "dark"
+}
+

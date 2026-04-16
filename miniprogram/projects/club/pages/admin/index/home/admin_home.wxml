@@ -30,14 +30,14 @@
 	</view>
 
 	<view class="comm-list grid col-3">
-		<view class="item" bindtap="url" data-url="../../user/list/admin_user_list"> <text class="icon-group_fill text-green"></text> <text class="text-black">用户管理</text>
+		<view class="item" bindtap="url" data-url="../../user/list/admin_user_list"> <text class="icon-group_fill text-black"></text> <text class="text-black">用户管理</text>
 		</view>
-		<view class="item" bindtap="url" data-url="../../news/list/admin_news_list"> <text class="icon-notificationfill text-darkgreen"></text> <text class="text-black">公告通知</text>
+		<view class="item" bindtap="url" data-url="../../news/list/admin_news_list"> <text class="icon-notificationfill text-black"></text> <text class="text-black">内容发布</text>
 		</view>
 
 	 
 
-		<view class="item" bindtap="url" data-url="../../activity/list/admin_activity_list"> <text class="icon-activityfill text-purple"></text> <text class="text-black">活动与名单管理</text>
+		<view class="item" bindtap="url" data-url="../../activity/list/admin_activity_list"> <text class="icon-activityfill text-black"></text> <text class="text-black">活动与名单管理</text>
 		</view> 
   
 		
@@ -50,7 +50,7 @@
 		<view class="item arrow" bindtap="url" data-url="../../setup/about_list/admin_setup_about_list">
 			<view class="content">
 				<text class="icon-edit text-darkgreen"></text>
-				<text class="text-black">编辑 - 关于我们 | 用户使用协议</text>
+				<text class="text-black">关于我们 | 用户使用协议 ｜ 会员群</text>
 			</view>
 		</view>
 

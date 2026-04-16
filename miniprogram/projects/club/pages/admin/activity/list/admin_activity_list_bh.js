@@ -124,22 +124,27 @@ module.exports = Behavior({
 		},
 
 		bindStatusMoreTap: async function (e) {
-			let itemList = ['启用', '停用 (不显示)', '删除'];
+			let itemList = ['启用 (审核通过)', '审核不通过', '停用 (不显示)', '删除'];
 			wx.showActionSheet({
 				itemList,
 				success: async res => {
 					switch (res.tapIndex) {
-						case 0: { //启用
+						case 0: { //启用 (审核通过)
 							e.currentTarget.dataset['status'] = 1;
 							await this._setStatus(e, this);
 							break;
 						}
-						case 1: { //停止 
+						case 1: { //审核不通过
+							e.currentTarget.dataset['status'] = 8;
+							await this._setStatus(e, this);
+							break;
+						}
+						case 2: { //停用
 							e.currentTarget.dataset['status'] = 0;
 							await this._setStatus(e, this);
 							break;
 						}
-						case 2: { //删除 
+						case 3: { //删除
 							await this._delActivity(e, this);
 							break;
 						}
@@ -147,7 +152,7 @@ module.exports = Behavior({
 				},
 				fail: function (res) { }
 			})
-		}, 
+		},
 
 		_setSort: async function (e) {
 
@@ -192,7 +197,9 @@ module.exports = Behavior({
 
 			let sortMenus = [
 				{ label: '全部', type: '', value: '' },
-				{ label: '正常', type: 'status', value: 1 }, 
+				{ label: '正常', type: 'status', value: 1 },
+				{ label: '待审核', type: 'status', value: 9 },
+				{ label: '审核不通过', type: 'status', value: 8 },
 				{ label: '停用', type: 'status', value: 0 },
 				{ label: '线上', type: 'method', value: 1 },
 				{ label: '线下', type: 'method', value: 0 },

@@ -1,3 +1,8 @@
+<!-- 背景图片容器 -->
+<view class="background-container">
+	<image src="../../../images/cover.jpg" mode="aspectFill"></image>
+</view>
+
 <view class="main {{skin.IS_SUB?'sub-margin-bottom':''}}">
 
 	<view class="top">
@@ -12,18 +17,22 @@
 				</view>
 				<view wx:if="{{user.USER_MOBILE}}" class="line2">手机号：{{mobile}}</view>
 			</view>
-		</view> 
+			<view class="points-badge" bindtap="goToPoints" catchtap="goToPoints">
+				<image src="../../../images/huizhang-2.png" class="badge-image"></image>
+				<view class="points-text">{{points}}</view>
+			</view>
+		</view>
 	</view>
 
 	<view class="record padding-project">
 		<view class="inner card-project shadow-project">
 			<view class="item" bindtap="url" data-url="../../activity/my_join_list/activity_my_join_list">
-				<text class="icon-group" style="color: #f79091;"></text>
+				<text class="icon-group" style="color: #f79091ff;"></text>
 				<view class="title">我报名的活动</view>
 			</view>
 			<view class="mid"></view>
 			<view class="item" bindtap="url" data-url="../../activity_client/my_list/activity_my_list">
-				<text class="icon-activityfill" style="color: #26d9f5;"></text>
+				<text class="icon-activityfill" style="color: #294b84ff;"></text>
 				<view class="title">我发起的活动</view>
 			</view>
 		</view>
@@ -34,6 +43,39 @@
 
 		<!--base begin -->
 		<view class="comm-list menu card-project shadow-project">
+			<!-- 会员群 -->
+			<view class="item arrow" bindtap="url" data-url="../../about/index/about_index?key=SETUP_GROUP">
+				<view class="content">
+					<text class="icon-group my-icon-project"></text>
+					<text class="text-black">会员群</text>
+				</view>
+			</view>
+			<view class="mid"></view>
+			<!-- 我的积分 -->
+			<view class="item arrow" bindtap="url" data-url="../points/points_list">
+				<view class="content">
+					<text class="icon-coin my-icon-project"></text>
+					<text class="text-black">我的积分</text>
+				</view>
+			</view>
+			<view class="mid"></view>
+			<!-- 积分排行榜 -->
+			<view class="item arrow" bindtap="url" data-url="../points/points_rank">
+				<view class="content">
+					<text class="icon-medal my-icon-project"></text>
+					<text class="text-black">积分排行榜</text>
+				</view>
+			</view>
+			<view class="mid"></view>
+			<!-- 扫码签到 -->
+			<view class="item arrow" bindtap="bindScanCheckin">
+				<view class="content">
+					<text class="icon-scan my-icon-project"></text>
+					<text class="text-black">扫码签到</text>
+				</view>
+			</view>
+			<view class="mid"></view>
+			<!-- 修改我的个人资料 -->
 			<view wx:if="{{user&&user.USER_STATUS!=9}}" class="item arrow" bindtap="url" data-url="../edit/my_edit">
 				<view class="content">
 					<text class="icon-edit my-icon-project"></text>

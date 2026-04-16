@@ -1,0 +1,11 @@
+{
+	"navigationBarTitleText": "AI智能助手",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
+	"enablePullDownRefresh": true,
+	"backgroundTextStyle": "dark",
+	"usingComponents": {
+		"markdown": "/projects/club/cmpts/markdown/markdown"
+	}
+}
+

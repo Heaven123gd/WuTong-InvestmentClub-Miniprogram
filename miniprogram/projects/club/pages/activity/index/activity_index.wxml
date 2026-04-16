@@ -1,3 +1,8 @@
+<!-- 背景图片容器 -->
+<view class="background-container">
+	<image src="../../../images/cover.jpg" mode="aspectFill"></image>
+</view>
+
 <view wx:if="{{!isLoad}}" class="margin-top load loading text-l load-project"></view>
 <block wx:else>
 

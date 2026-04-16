@@ -47,5 +47,12 @@ NewsModel.DB_STRUCTURE = {
 // 字段前缀
 NewsModel.FIELD_PREFIX = "NEWS_";
 
+/**
+ * 状态 0=未启用,1=使用中
+ */
+NewsModel.STATUS = {
+	UNUSE: 0,
+	COMM: 1,
+};
 
 module.exports = NewsModel;

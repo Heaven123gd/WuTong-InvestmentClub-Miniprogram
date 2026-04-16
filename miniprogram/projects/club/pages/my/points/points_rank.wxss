@@ -1,0 +1,353 @@
+@import "../../../style/skin.wxss";
+
+page {
+	background-color: transparent;
+	width: 100%;
+	display: flex;
+}
+
+.main {
+	padding: 0;
+	width: 100%;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	position: relative;
+	z-index: 1;
+}
+
+/* 背景图 */
+.background-container {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.background-container .background-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* 顶部横幅 */
+.banner-section {
+	position: relative;
+	width: 100%;
+	height: 200rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20rpx;
+	box-sizing: border-box;
+}
+
+.banner-section .banner-overlay {
+	width: 100%;
+	padding: 18rpx 20rpx;
+	border-radius: 18rpx;
+	background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(245,248,255,0.75) 100%);
+	box-shadow: 0 12rpx 28rpx rgba(15, 23, 42, 0.18);
+	backdrop-filter: blur(8px);
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.banner-section .banner-title {
+	font-size: 34rpx;
+	font-weight: 700;
+	color: #1d2633;
+}
+
+.banner-section .banner-sub {
+	margin-top: 6rpx;
+	font-size: 24rpx;
+	color: #5c6b7a;
+}
+
+/* 排行榜列表容器 */
+.rank-list-container {
+	flex: 1;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 20rpx 20rpx 220rpx;
+	background-color: transparent;
+}
+
+.rank-items {
+	width: 100%;
+}
+
+/* 排行榜卡片 */
+.rank-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 18rpx 20rpx;
+	margin-bottom: 16rpx;
+	background-color: rgba(255, 255, 255, 0.95);
+	border-radius: 20rpx;
+	border: 1rpx solid rgba(15, 23, 42, 0.08);
+	box-shadow: 0 10rpx 22rpx rgba(15, 23, 42, 0.08);
+}
+
+/* 左边容器 */
+.rank-card .rank-left {
+	display: flex;
+	align-items: center;
+	flex: 1;
+	min-width: 0;
+}
+
+/* 排名 */
+.rank-card .rank-number {
+	width: 64rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.rank-card .rank-number .medal {
+	width: 60rpx;
+	height: 60rpx;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 28rpx;
+}
+
+.rank-card .rank-number .medal-text {
+	font-size: 36rpx;
+}
+
+.rank-card .rank-number .rank-text {
+	font-size: 28rpx;
+	font-weight: 700;
+	color: #8b96a5;
+	text-align: center;
+}
+
+/* 用户信息 */
+.rank-card .user-info {
+	display: flex;
+	align-items: center;
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 420rpx;
+}
+
+.rank-card .user-avatar {
+	width: 68rpx;
+	height: 68rpx;
+	border-radius: 50%;
+	margin: 0 15rpx;
+	flex-shrink: 0;
+}
+
+.rank-card .user-name {
+	font-size: 28rpx;
+	color: #273040;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	flex: 0 1 auto;
+}
+
+/* 积分数 */
+.rank-card .user-points {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 6rpx;
+	white-space: nowrap;
+	margin-left: auto;
+	padding-left: 12rpx;
+}
+
+.rank-card .icon-star {
+	font-size: 24rpx;
+	color: var(--projectColor);
+}
+
+.rank-card .points-value {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: var(--projectColor);
+}
+
+.rank-card .points-label {
+	font-size: 22rpx;
+	color: #999;
+}
+
+/* 空状态 */
+.empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 100rpx 20rpx;
+	text-align: center;
+}
+
+.empty-state .empty-icon {
+	font-size: 100rpx;
+	margin-bottom: 20rpx;
+}
+
+.empty-state .empty-text {
+	font-size: 28rpx;
+	color: #999;
+}
+
+/* 加载更多 */
+.load-more {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 30rpx;
+	color: #999;
+	font-size: 26rpx;
+}
+
+.loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.loading text {
+	margin-right: 10rpx;
+	font-size: 24rpx;
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.load-text {
+	color: #ccc;
+}
+
+/* 底部固定的我的排名 */
+.my-rank-fixed {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	padding: 12rpx 20rpx 20rpx;
+	box-sizing: border-box;
+	background: linear-gradient(180deg, rgba(245,247,251,0.2) 0%, rgba(245,247,251,0.95) 45%, #F5F7FB 100%);
+	border-top: 1rpx solid rgba(15, 23, 42, 0.08);
+	z-index: 100;
+}
+
+.my-rank-card {
+	display: flex;
+	align-items: center;
+	padding: 18rpx 20rpx;
+	background: rgba(255, 255, 255, 0.95);
+	border-radius: 20rpx;
+	border: 1rpx solid rgba(15, 23, 42, 0.1);
+	box-shadow: 0 10rpx 22rpx rgba(15, 23, 42, 0.1);
+}
+
+.my-rank-card .rank-left {
+	display: flex;
+	align-items: center;
+	flex: 1;
+	min-width: 0;
+}
+
+.my-rank-card .rank-number {
+	width: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.my-rank-card .rank-text {
+	font-size: 28rpx;
+	font-weight: 700;
+	color: #8b96a5;
+	text-align: center;
+}
+
+.my-rank-card .user-info {
+	display: flex;
+	align-items: center;
+	flex: 1;
+	min-width: 0;
+}
+
+.my-rank-card .user-avatar {
+	width: 60rpx;
+	height: 60rpx;
+	border-radius: 50%;
+	margin: 0 15rpx;
+	flex-shrink: 0;
+}
+
+.my-rank-card .user-details {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+.my-rank-card .user-name {
+	font-size: 28rpx;
+	color: #333;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	flex: 1;
+}
+
+.my-rank-card .my-label {
+	font-size: 22rpx;
+	color: #999;
+	margin-top: 5rpx;
+}
+
+.my-rank-card .user-points {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 6rpx;
+	white-space: nowrap;
+	margin-left: 20rpx;
+}
+
+.my-rank-card .icon-star {
+	font-size: 24rpx;
+	color: #667eea;
+}
+
+.my-rank-card .points-value {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #667eea;
+}
+
+.my-rank-card .points-label {
+	font-size: 22rpx;
+	color: #999;
+}

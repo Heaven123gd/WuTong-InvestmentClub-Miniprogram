@@ -1,0 +1,80 @@
+<view class="main" wx:if="{{isLoad && qa}}">
+	<!-- 问题卡片 -->
+	<view class="card question-card">
+		<view class="card-header">
+			<view class="label">🙋 我的提问</view>
+			<button class="btn-copy" size="mini" bindtap="bindCopyQuestionTap">📋 复制</button>
+		</view>
+		<view class="card-content">
+			{{qa.AI_QA_QUESTION}}
+		</view>
+	</view>
+
+	<!-- 回答卡片 -->
+	<view class="card answer-card">
+		<view class="card-header">
+			<view class="label">🤖 AI回答</view>
+			<button class="btn-copy" size="mini" bindtap="bindCopyAnswerTap">📋 复制</button>
+		</view>
+		<view class="card-content">
+			{{qa.AI_QA_ANSWER}}
+		</view>
+	</view>
+
+	<!-- 评分卡片 -->
+	<view class="card rating-card">
+		<view class="card-header">
+			<view class="label">⭐ 评分</view>
+		</view>
+		<view class="rating-stars">
+			<block wx:for="{{ratingStars}}" wx:key="index">
+				<text 
+					class="star {{rating >= item ? 'active' : ''}}" 
+					bindtap="bindRatingTap" 
+					data-rating="{{item}}"
+				>
+					{{rating >= item ? '⭐' : '☆'}}
+				</text>
+			</block>
+			<text class="rating-text">{{rating > 0 ? rating + '分' : '未评分'}}</text>
+		</view>
+	</view>
+
+	<!-- 信息卡片 -->
+	<view class="card info-card">
+		<view class="info-item">
+			<view class="info-label">提问时间</view>
+			<view class="info-value">{{qa.AI_QA_ADD_TIME}}</view>
+		</view>
+		<view class="info-item">
+			<view class="info-label">响应时间</view>
+			<view class="info-value">{{qa.AI_QA_RESPONSE_TIME}}ms</view>
+		</view>
+		<view class="info-item">
+			<view class="info-label">查看次数</view>
+			<view class="info-value">{{qa.AI_QA_VIEW_CNT}}次</view>
+		</view>
+		<view class="info-item">
+			<view class="info-label">AI模型</view>
+			<view class="info-value">{{qa.AI_QA_MODEL}}</view>
+		</view>
+	</view>
+
+	<!-- 操作按钮 -->
+	<view class="action-buttons">
+		<button 
+			class="btn-fav {{qa.AI_QA_IS_FAV ? 'active' : ''}}" 
+			bindtap="bindFavTap"
+		>
+			{{qa.AI_QA_IS_FAV ? '⭐ 已收藏' : '☆ 收藏'}}
+		</button>
+		<button class="btn-del" bindtap="bindDelTap">
+			🗑️ 删除
+		</button>
+	</view>
+</view>
+
+<view wx:if="{{!isLoad}}" class="loading">
+	<text>加载中...</text>
+</view>
+

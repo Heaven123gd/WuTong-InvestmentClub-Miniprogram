@@ -5,7 +5,7 @@
 		"cmpt-form-show": "/cmpts/public/form/form_show/form_show_cmpt",
 		"cmpt-form-set": "/cmpts/public/form/form_set/form_set_cmpt"
 	},
-	"navigationBarBackgroundColor": "#2499f2",
-	"navigationBarTextStyle": "white",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
 	"enablePullDownRefresh": true 
 }

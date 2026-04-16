@@ -27,7 +27,7 @@ Component({
 
 		startYear: {
 			type: Number,
-			value: 0
+			value: 2026,
 		},
 		endYear: {
 			type: Number,
@@ -62,10 +62,10 @@ Component({
 
 			// 单纯分钟选择
 			if (this.data.mode == 'minute') {
-				this.data.startYear = 2021;
-				this.data.endYear = 2021;
+				this.data.startYear = 2026;
+				this.data.endYear = 2026;
 				if (this.data.item) {
-					this.data.item = '2021-01-01 ' + this.data.item;
+					this.data.item = '2026-01-01 ' + this.data.item;
 				}
 			}
 
@@ -91,8 +91,13 @@ Component({
 			let arr = [];
 			let multiArray = this.data.multiArray;
 			for (let k = 0; k < selIdex.length; k++) {
-				let str = this._fmtTime(multiArray[k][selIdex[k]]);
-				arr.push(str);
+				let item = multiArray[k] && multiArray[k][selIdex[k]];
+				if (item) {
+					let str = this._fmtTime(item);
+					arr.push(str);
+				} else {
+					arr.push('00');
+				}
 			}
 
 			let mode = this.data.mode;
@@ -191,9 +196,14 @@ Component({
 			let mode = this.data.mode;
 
 			if (mode != 'year' && mode != 'month' && mode != 'minute') {
-				let year = (multiArray[0][multiIndex[0]]).replace('年', '');
-				let month = (multiArray[1][multiIndex[1]]).replace('月', '');
-				multiArray[2] = dateTimePicker.getMonthDay(year, month, '日');
+				let yearItem = multiArray[0] && multiArray[0][multiIndex[0]];
+				let monthItem = multiArray[1] && multiArray[1][multiIndex[1]];
+				
+				if (yearItem && monthItem) {
+					let year = yearItem.replace('年', '');
+					let month = monthItem.replace('月', '');
+					multiArray[2] = dateTimePicker.getMonthDay(year, month, '日');
+				}
 			}
 
 

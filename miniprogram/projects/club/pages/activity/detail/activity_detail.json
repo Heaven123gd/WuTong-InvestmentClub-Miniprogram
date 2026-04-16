@@ -1,6 +1,7 @@
 {
 	"usingComponents": {  
-		"cmpt-detail": "/cmpts/biz/detail/detail_cmpt"
+		"cmpt-detail": "/cmpts/biz/detail/detail_cmpt",
+		"cmpt-markdown": "/projects/club/cmpts/markdown/markdown"
 	}, 
 	"enablePullDownRefresh": true,  
 	"navigationBarTitleText": "活动详情"

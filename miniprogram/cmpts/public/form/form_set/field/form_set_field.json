@@ -2,7 +2,7 @@
 	"usingComponents": { 
 		"cmpt-picker-multi": "/cmpts/public/picker_multi/picker_multi_cmpt"
 	},
-	"navigationBarBackgroundColor": "#ffffff",
+	"navigationBarBackgroundColor": "#FFFFFF",
 	"navigationBarTextStyle": "black",
 	"enablePullDownRefresh": true,
 	"backgroundTextStyle": "dark",

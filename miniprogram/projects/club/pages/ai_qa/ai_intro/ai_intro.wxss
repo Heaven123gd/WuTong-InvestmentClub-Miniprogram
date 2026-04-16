@@ -1,0 +1,204 @@
+/* AI 介绍页面样式 */
+.intro-container {
+	min-height: 100vh;
+	background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+	padding: 40rpx 30rpx 120rpx;
+}
+
+/* AI 头像和名称区域 */
+.ai-header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 40rpx 0 60rpx;
+	background: white;
+	border-radius: 24rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+	margin-bottom: 30rpx;
+}
+
+.ai-avatar {
+	width: 160rpx;
+	height: 160rpx;
+	border-radius: 50%;
+	border: 6rpx solid #698EA9;
+	box-shadow: 0 8rpx 24rpx rgba(105, 142, 169, 0.3);
+	margin-bottom: 24rpx;
+}
+
+.ai-name {
+	font-size: 40rpx;
+	font-weight: bold;
+	color: #333;
+	margin-bottom: 12rpx;
+}
+
+.ai-subtitle {
+	font-size: 26rpx;
+	color: #999;
+}
+
+/* 区块样式 */
+.section {
+	background: white;
+	border-radius: 20rpx;
+	padding: 32rpx 28rpx;
+	margin-bottom: 24rpx;
+	box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+	display: flex;
+	align-items: center;
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+	margin-bottom: 24rpx;
+	padding-bottom: 16rpx;
+	border-bottom: 2rpx solid #f0f0f0;
+}
+
+.section-title .icon {
+	font-size: 36rpx;
+	margin-right: 12rpx;
+}
+
+.section-content {
+	display: flex;
+	flex-direction: column;
+	gap: 20rpx;
+}
+
+/* 功能介绍项 */
+.feature-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 20rpx;
+	padding: 20rpx;
+	background: #f8f9fa;
+	border-radius: 16rpx;
+	transition: all 0.3s ease;
+}
+
+.feature-item:active {
+	background: #f0f2f5;
+	transform: scale(0.98);
+}
+
+.feature-icon {
+	font-size: 48rpx;
+	flex-shrink: 0;
+}
+
+.feature-text {
+	flex: 1;
+}
+
+.feature-name {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #333;
+	margin-bottom: 8rpx;
+}
+
+.feature-desc {
+	font-size: 24rpx;
+	color: #666;
+	line-height: 1.6;
+}
+
+/* 使用说明项 */
+.guide-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 16rpx;
+	padding: 16rpx 0;
+}
+
+.guide-number {
+	width: 48rpx;
+	height: 48rpx;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24rpx;
+	font-weight: bold;
+	flex-shrink: 0;
+}
+
+.guide-text {
+	flex: 1;
+	font-size: 26rpx;
+	color: #555;
+	line-height: 48rpx;
+}
+
+/* 技术信息行 */
+.info-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 16rpx 0;
+	border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-row:last-child {
+	border-bottom: none;
+}
+
+.info-label {
+	font-size: 26rpx;
+	color: #666;
+}
+
+.info-value {
+	font-size: 26rpx;
+	color: #333;
+	font-weight: 500;
+}
+
+/* 注意事项 */
+.notice-item {
+	font-size: 24rpx;
+	color: #666;
+	line-height: 1.8;
+	padding: 8rpx 0;
+}
+
+/* 底部按钮区域 */
+.bottom-actions {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	padding: 20rpx 30rpx;
+	background: white;
+	box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+	z-index: 100;
+}
+
+.btn-primary {
+	width: 100%;
+	height: 88rpx;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border-radius: 44rpx;
+	font-size: 32rpx;
+	font-weight: bold;
+	border: none;
+	box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.4);
+	transition: all 0.3s ease;
+}
+
+.btn-primary::after {
+	border: none;
+}
+
+.btn-primary:active {
+	transform: scale(0.98);
+	box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.3);
+}
+

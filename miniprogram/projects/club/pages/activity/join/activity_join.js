@@ -107,6 +107,20 @@ Page({
 		this.selectComponent("#form-show").checkForms();
 	},
 
+	bindPrivacyTap: function () {
+		// 跳转到用户使用协议页面
+		wx.navigateTo({
+			url: '/projects/club/pages/about/index/about_index?key=SETUP_YS',
+			fail: (err) => {
+				console.error('跳转失败:', err);
+				wx.showToast({
+					title: '页面跳转失败',
+					icon: 'none'
+				});
+			}
+		});
+	},
+
 	bindSubmitCmpt: async function (e) {
 		let forms = e.detail;
 
@@ -129,10 +143,9 @@ Page({
 					showCancel: false,
 					content,
 					success() {
-						let ck = () => {
-							wx.navigateBack();
-						}
-						ck();
+						wx.redirectTo({
+							url: '../../about/index/about_index?key=ACTIVITY_GROUP'
+						});
 					}
 				})
 			})

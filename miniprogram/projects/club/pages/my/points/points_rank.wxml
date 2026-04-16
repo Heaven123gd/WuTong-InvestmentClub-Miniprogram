@@ -1,0 +1,92 @@
+<view class="main {{skin.IS_SUB?'sub-margin-bottom':''}}">
+
+	<!-- 背景图片容器 -->
+	<view class="background-container">
+		<image src="../../../images/cover.jpg" class="background-image" mode="aspectFill"></image>
+	</view>
+
+	<!-- 顶部横幅 -->
+	<view class="banner-section">
+		<view class="banner-overlay">
+			<view class="banner-title">积分排行榜</view>
+			<view class="banner-sub">签到越多，优先参与稀缺活动</view>
+		</view>
+	</view>
+
+	<!-- 排行榜列表区域 -->
+	<view class="rank-list-container">
+		<view wx:if="{{rankList.length > 0}}" class="rank-items">
+			<view wx:for="{{rankList}}" wx:key="index" class="rank-card">
+				<!-- 左边：排名、头像、昵称 -->
+				<view class="rank-left">
+					<!-- 排名 -->
+					<view class="rank-number">
+						<view wx:if="{{index < 3}}" class="medal">
+							<text class="medal-text">{{index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'}}</text>
+						</view>
+						<view wx:else class="rank-text">{{String(index + 1).padStart(2, '0')}}</view>
+					</view>
+
+					<!-- 用户信息 -->
+					<view class="user-info">
+						<image src="{{item.USER_PIC}}" class="user-avatar" mode="aspectFill"></image>
+						<view class="user-name">{{item.USER_NAME}}</view>
+					</view>
+				</view>
+
+				<!-- 右边：积分数 -->
+				<view class="user-points">
+					<text class="icon-star"></text>
+					<text class="points-value">{{item.USER_POINTS}}</text>
+					<text class="points-label">积分</text>
+				</view>
+			</view>
+		</view>
+
+		<view wx:else class="empty-state">
+			<view class="empty-icon">📊</view>
+			<view class="empty-text">暂无排行榜数据</view>
+		</view>
+
+		<!-- 加载更多 -->
+		<view wx:if="{{!noMore && rankList.length > 0}}" class="load-more">
+			<view wx:if="{{loading}}" class="loading">
+				<text class="icon-loading"></text>
+				加载中...
+			</view>
+			<view wx:else class="load-text">上拉加载更多</view>
+		</view>
+	</view>
+
+	<!-- 底部固定的我的排名 -->
+	<view class="my-rank-fixed">
+		<view class="my-rank-card">
+			<!-- 左边：排名、头像、昵称 -->
+			<view class="rank-left">
+				<!-- 排名 -->
+				<view class="rank-number">
+					<view class="rank-text">{{String(myRank).padStart(2, '0')}}</view>
+				</view>
+
+				<!-- 用户信息 -->
+				<view class="user-info">
+					<image src="{{myUser.USER_PIC}}" class="user-avatar" mode="aspectFill"></image>
+					<view class="user-name">{{myUser.USER_NAME}}</view>
+				</view>
+			</view>
+
+			<!-- 右边：积分数 -->
+			<view class="user-points">
+				<text class="icon-star"></text>
+				<text class="points-value">{{myUser.USER_POINTS}}</text>
+				<text class="points-label">积分</text>
+			</view>
+		</view>
+	</view>
+
+</view>
+
+<block wx:if="{{skin.IS_SUB}}">
+	<import src="../../tpls/menu_tpl.wxml" />
+	<template is="menuTpl" data="{{curMenu:'my_index',returnHome:false}}" />
+</block>

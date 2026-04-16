@@ -3,6 +3,11 @@
 
 <block wx:if="{{isLoad}}">
 
+	<!-- 背景图片容器 -->
+	<view class="background-container">
+		<image src="../../../images/cover.jpg" mode="aspectFill"></image>
+	</view>
+
 	<view class="main">
 		<view class="top">
 			<image class="cover loading shadow" mode="widthFix" lazy-load="{{true}}" src="{{activity.ACTIVITY_OBJ.cover[0]}}" />
@@ -66,14 +71,19 @@
 				<block wx:if="{{cur=='flow'}}">
 					<view class="detail article-box">
 						<view class="article">
-							<block wx:for="{{activity.ACTIVITY_OBJ.desc}}" wx:key="key">
-								<view class="content" wx:if="{{item.type=='text'}}">
-									<text user-select="{{true}}">{{item.val}}</text>
-								</view>
-								<view class="pics" wx:if="{{item.type=='img'}}">
-									<image bindtap="url" data-type='img' data-url="{{item.val}}" show-menu-by-longpress="{{true}}" class="loading" mode='widthFix' lazy-load="true" src="{{item.val}}">
-									</image>
-								</view>
+							<block wx:if="{{activity.ACTIVITY_OBJ.descMarkdown}}">
+								<cmpt-markdown content="{{activity.ACTIVITY_OBJ.descMarkdown}}"></cmpt-markdown>
+							</block>
+							<block wx:else>
+								<block wx:for="{{activity.ACTIVITY_OBJ.desc}}" wx:key="key">
+									<view class="content" wx:if="{{item.type=='text'}}">
+										<text user-select="{{true}}">{{item.val}}</text>
+									</view>
+									<view class="pics" wx:if="{{item.type=='img'}}">
+										<image bindtap="url" data-type='img' data-url="{{item.val}}" show-menu-by-longpress="{{true}}" class="loading" mode='widthFix' lazy-load="true" src="{{item.val}}">
+										</image>
+									</view>
+								</block>
 							</block>
 						</view>
 

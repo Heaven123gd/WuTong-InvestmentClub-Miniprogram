@@ -38,7 +38,7 @@
 		<view wx:if="{{item.type=='line'}}" class="form-group-line"><text>{{item.title}}</text></view>
 
 
-		<block wx:elif="{{item.type=='text'}}">
+		<block wx:elif="{{item.type=='text' && !item.hidden}}">
 			<view class="form-group" id="form{{item.mark}}">
 				<view class="title {{item.must?'must':''}}">{{item.title}}:</view>
 				<input placeholder="{{item.desc||'请填写'+item.title}}" placeholder-class="phc" maxlength="{{item.max}}" bindinput="bindLineBlur" data-idx="{{index}}" value="{{item.val}}" focus="{{item.focus}}"></input>
@@ -65,7 +65,7 @@
 			<view wx:if="{{item.ext.hint}}" class="hint-desc info">{{item.ext.hint}}</view>
 		</block>
 
-		<block wx:elif="{{item.type=='select'}}">
+		<block wx:elif="{{item.type=='select' && !item.hidden}}">
 			<view class="form-group" id="form{{item.mark}}">
 				<view class="title {{item.must?'must':''}}">{{item.title}}</view>
 				<cmpt-picker style="flex:1" sourceData="{{item.selectOptions}}" data-idx="{{index}}" bind:select="bindSelectCmpt" item="{{item.val}}" />
@@ -88,7 +88,7 @@
 			<view wx:if="{{item.ext.hint}}" class="hint-desc info">{{item.ext.hint}}</view>
 		</block>
 
-		<block wx:elif="{{item.type=='radio'}}">
+		<block wx:elif="{{item.type=='radio' && !item.hidden}}">
 			<view class="form-group" id="form{{item.mark}}">
 				<view class="action text-bold text-l"><text class="text-red" wx:if="{{item.must}}">*</text>{{item.title}}
 				</view>
@@ -202,7 +202,7 @@
 			</view>
 		</block>
 
-		<block wx:elif="{{item.type=='textarea'}}">
+		<block wx:elif="{{item.type=='textarea' && !item.hidden}}">
 			<view class="form-group" id="form{{item.mark}}">
 				<view class="action text-bold text-l"><text class="text-red" wx:if="{{item.must}}">*</text>{{item.title}}
 				</view>

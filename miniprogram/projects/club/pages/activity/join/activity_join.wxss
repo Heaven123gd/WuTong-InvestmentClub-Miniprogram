@@ -1,5 +1,5 @@
 @import "../../../../../style/public/detail.wxss";
-@import "../../../style/skin.wxss"; 
+@import "../../../style/skin.wxss";
 
 .form-group .line-desc {
 	font-size: 28rpx;
@@ -10,4 +10,20 @@
 
 .submit-line {
 	width: 100%;
+}
+
+/* 个人信息保护声明 */
+.privacy-notice {
+	text-align: center;
+	font-size: 24rpx;
+	color: #999;
+	margin-top: 30rpx;
+	margin-bottom: 20rpx;
+	padding: 0 40rpx;
+	line-height: 1.6;
+}
+
+.privacy-link {
+	color: #576b95;
+	text-decoration: underline;
 }

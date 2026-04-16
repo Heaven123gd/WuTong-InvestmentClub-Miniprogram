@@ -142,6 +142,10 @@ Component({
 				fields,
 				isLoad: true
 			});
+
+			// 初始化时检查条件字段
+			this._checkConditionalFields();
+
 			//this.triggerEvent('forms', newForms);
 		},
 
@@ -405,6 +409,9 @@ Component({
 			let idx = pageHelper.dataset(e, 'idx');
 			let val = e.detail;
 			this._setForm(idx, val);
+
+			// 检查是否有其他字段依赖此字段（条件显示）
+			this._checkConditionalFields();
 		},
 
 		bindRowsCmpt: function (e) {
@@ -533,6 +540,70 @@ Component({
 				fields,
 				forms
 			});
+		},
+
+		/**
+		 * 检查字段是否应该显示（条件显示逻辑）
+		 */
+		_shouldShowField(field) {
+			// 如果没有条件配置，默认显示
+			if (!field.ext || !field.ext.condition) {
+				return true;
+			}
+
+			const condition = field.ext.condition;
+			const conditionField = condition.field;
+			const conditionValue = condition.value;
+
+			// 查找条件字段的当前值
+			const forms = this.data.forms;
+			for (let k = 0; k < forms.length; k++) {
+				if (forms[k].mark === conditionField) {
+					// 检查值是否匹配
+					return forms[k].val === conditionValue;
+				}
+			}
+
+			// 如果找不到条件字段，默认不显示
+			return false;
+		},
+
+		/**
+		 * 检查所有条件字段并更新显示状态
+		 */
+		_checkConditionalFields() {
+			let fields = this.data.fields;
+			let hasChanges = false;
+
+			for (let k = 0; k < fields.length; k++) {
+				if (fields[k].ext && fields[k].ext.condition) {
+					const shouldShow = this._shouldShowField(fields[k]);
+
+					// 如果显示状态发生变化
+					if (fields[k].hidden !== !shouldShow) {
+						fields[k].hidden = !shouldShow;
+						hasChanges = true;
+
+						// 如果字段被隐藏，清空其值和必填状态
+						if (fields[k].hidden) {
+							fields[k]._originalMust = fields[k].must; // 保存原始必填状态
+							fields[k].must = false; // 隐藏时不必填
+						} else {
+							// 如果字段显示，恢复原始必填状态
+							if (helper.isDefined(fields[k]._originalMust)) {
+								fields[k].must = fields[k]._originalMust;
+							}
+						}
+					}
+				}
+			}
+
+			// 如果有变化，更新数据
+			if (hasChanges) {
+				this.setData({
+					fields
+				});
+			}
 		}
 	},
 

@@ -1,3 +1,8 @@
+<!-- 背景图片容器 -->
+<view class="background-container">
+	<image src="../../../images/cover.jpg" mode="aspectFill"></image>
+</view>
+
 <import src="../../../../../tpls/project/news_index_tpl.wxml" />
 <template is="newsIndexTpl" data="{{showUp:false,upImg:'',dataList,isLoad,isLoad,_params,search:search||'',listMode:listMode||'leftbig1',isTotalMenu:true,sortMenus,sortItems}}" />
 

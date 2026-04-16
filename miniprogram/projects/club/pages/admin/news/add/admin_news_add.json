@@ -3,7 +3,7 @@
 		"cmpt-img-upload": "/cmpts/public/img/img_upload_cmpt",
 		"cmpt-form-show": "/cmpts/public/form/form_show/form_show_cmpt"  
 	},
-	"navigationBarBackgroundColor": "#2499f2",
-	"navigationBarTextStyle": "white",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
 	"enablePullDownRefresh": true
 }

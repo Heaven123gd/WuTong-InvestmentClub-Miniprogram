@@ -15,6 +15,132 @@ const ActivityJoinModel = require('../model/activity_join_model.js');
 
 class ActivityService extends BaseProjectService {
 
+	_isEmptyFormVal(val) {
+		if (val === null || val === undefined) return true;
+		if (typeof val === 'string') return val.trim() === '';
+		if (Array.isArray(val)) return val.length === 0;
+		return false;
+	}
+
+	_getValByMarks(forms = [], marks = []) {
+		if (!Array.isArray(forms) || forms.length === 0) return '';
+		for (let i = 0; i < marks.length; i++) {
+			let ret = dataUtil.getValByForm(forms, marks[i], '');
+			if (!this._isEmptyFormVal(ret)) return ret;
+		}
+		return '';
+	}
+
+	_normalizeJoinFieldVal(field, val) {
+		if (this._isEmptyFormVal(val)) return '';
+
+		if (field.type === 'radio' || field.type === 'select') {
+			if (Array.isArray(field.selectOptions) && field.selectOptions.length > 0) {
+				return field.selectOptions.includes(val) ? val : '';
+			}
+		}
+
+		if (field.type === 'mobile' || field.type === 'text' || field.type === 'textarea') {
+			return String(val).trim();
+		}
+
+		return val;
+	}
+
+	_buildJoinFormsFromUser(user, joinFields = []) {
+		if (!user || !Array.isArray(joinFields) || joinFields.length === 0) return [];
+
+		const userForms = Array.isArray(user.USER_FORMS) ? user.USER_FORMS : [];
+		const userObj = user.USER_OBJ || {};
+		let prefill = [];
+
+		for (let i = 0; i < joinFields.length; i++) {
+			let field = joinFields[i];
+			let val = '';
+
+			switch (field.mark) {
+				case 'name':
+					val = user.USER_NAME || '';
+					break;
+				case 'phone':
+					val = user.USER_MOBILE || '';
+					break;
+				case 'company':
+					val = userObj.company || this._getValByMarks(userForms, ['company']);
+					break;
+				case 'position':
+					val = userObj.position || this._getValByMarks(userForms, ['position']);
+					break;
+				case 'wechat_id':
+					val = userObj.wechat_id || userObj.wechatid || this._getValByMarks(userForms, ['wechat_id', 'wechatid']);
+					break;
+				case 'is_gsxy_student':
+					val = userObj.is_gsxy_student || userObj.is_fudan || this._getValByMarks(userForms, ['is_gsxy_student', 'is_fudan']);
+					break;
+				case 'student_class': {
+					let studentClass = userObj.student_class || this._getValByMarks(userForms, ['student_class']);
+					if (!studentClass) {
+						let fudanProject = userObj.fudan_project || this._getValByMarks(userForms, ['fudan_project']);
+						let fudanGrade = userObj.fudan_grade || this._getValByMarks(userForms, ['fudan_grade']);
+						if (fudanProject && fudanGrade) studentClass = `${fudanProject}-${fudanGrade}`;
+						else studentClass = fudanProject || fudanGrade || '';
+					}
+					val = studentClass;
+					break;
+				}
+				case 'mba_intention':
+					val = userObj.mba_intention || this._getValByMarks(userForms, ['mba_intention']);
+					break;
+				case 'study_info':
+					val = userObj.study_info || this._getValByMarks(userForms, ['study_info']);
+					break;
+				case 'comefrom':
+					val = userObj.comefrom || userObj.club_source || this._getValByMarks(userForms, ['comefrom', 'club_source']);
+					break;
+				case 'interested_topics':
+					val = userObj.interested_topics || userObj.investment_challenges || userObj.improvement_goals
+						|| this._getValByMarks(userForms, ['interested_topics', 'investment_challenges', 'improvement_goals']);
+					break;
+				default:
+					val = userObj[field.mark] || this._getValByMarks(userForms, [field.mark]);
+			}
+
+			val = this._normalizeJoinFieldVal(field, val);
+			if (!this._isEmptyFormVal(val)) {
+				prefill.push({
+					mark: field.mark,
+					title: field.title,
+					type: field.type,
+					val
+				});
+			}
+		}
+
+		return prefill;
+	}
+
+	_mergeJoinForms(joinFields = [], primaryForms = [], fallbackForms = []) {
+		let ret = [];
+		for (let i = 0; i < joinFields.length; i++) {
+			let field = joinFields[i];
+			let valPrimary = dataUtil.getValByForm(primaryForms, field.mark, field.title);
+			let valFallback = dataUtil.getValByForm(fallbackForms, field.mark, field.title);
+			let normalizedPrimary = this._normalizeJoinFieldVal(field, valPrimary);
+			let finalVal = this._isEmptyFormVal(normalizedPrimary)
+				? this._normalizeJoinFieldVal(field, valFallback)
+				: normalizedPrimary;
+			if (!this._isEmptyFormVal(finalVal)) {
+				ret.push({
+					mark: field.mark,
+					title: field.title,
+					type: field.type,
+					val: finalVal
+				});
+			}
+		}
+		return ret;
+	}
+
 	// 获取当前活动状态
 	getJoinStatusDesc(activity) {
 		let timestamp = this._timestamp;
@@ -384,7 +510,12 @@ class ActivityService extends BaseProjectService {
 		if (!activity)
 			this.AppError('该活动不存在');
 
+		if (!Array.isArray(activity.ACTIVITY_JOIN_FORMS)) activity.ACTIVITY_JOIN_FORMS = [];
 
+		// // 始终使用最新的默认配置（强制更新）
+		// const projectConfig = require('../public/project_config.js');
+		// activity.ACTIVITY_JOIN_FORMS = projectConfig.ACTIVITY_JOIN_FIELDS;
+	
 		// 取出本人最近一次的填写表单
 
 		let whereMy = {
@@ -394,9 +525,14 @@ class ActivityService extends BaseProjectService {
 			ACTIVITY_JOIN_ADD_TIME: 'desc'
 		}
 		let joinMy = await ActivityJoinModel.getOne(whereMy, 'ACTIVITY_JOIN_FORMS', orderByMy);
+		let user = await UserModel.getOne({
+			USER_MINI_OPENID: userId
+		}, 'USER_NAME,USER_MOBILE,USER_FORMS,USER_OBJ');
 
-
-		let myForms = joinMy ? joinMy.ACTIVITY_JOIN_FORMS : [];
+		let userPrefillForms = this._buildJoinFormsFromUser(user, activity.ACTIVITY_JOIN_FORMS);
+		let myForms = joinMy
+			? this._mergeJoinForms(activity.ACTIVITY_JOIN_FORMS, joinMy.ACTIVITY_JOIN_FORMS, userPrefillForms)
+			: userPrefillForms;
 
 		activity.myForms = myForms;
 
@@ -445,14 +581,11 @@ class ActivityService extends BaseProjectService {
 		if (!activity)
 			this.AppError('活动不存在或者已经关闭');
 
-		let day = timeUtil.timestamp2Time(activity.ACTIVITY_START, 'Y-M-D');
-
-		let today = timeUtil.time('Y-M-D');
-		if (day != today)
-			this.AppError('仅在活动当天可以签到，当前签到码的日期是' + day);
+		// 允许任意日期签到（测试用）
 
 		let whereSucc = {
 			ACTIVITY_JOIN_USER_ID: userId,
+			ACTIVITY_JOIN_ACTIVITY_ID: activityId,
 			ACTIVITY_JOIN_STATUS: ActivityJoinModel.STATUS.SUCC
 		}
 		let cntSucc = await ActivityJoinModel.count(whereSucc);
@@ -460,28 +593,57 @@ class ActivityService extends BaseProjectService {
 		let whereCheckin = {
 			ACTIVITY_JOIN_USER_ID: userId,
 			ACTIVITY_JOIN_IS_CHECKIN: 1,
+			ACTIVITY_JOIN_ACTIVITY_ID: activityId,
 			ACTIVITY_JOIN_STATUS: ActivityJoinModel.STATUS.SUCC
 		}
 		let cntCheckin = await ActivityJoinModel.count(whereCheckin);
 
 		let ret = '';
 		if (cntSucc == 0) {
-			ret = '您没有本次活动报名成功的记录，请在「个人中心 - 我的活动报名」查看详情~';
+			ret = '抱歉，您还没有本次活动报名成功的记录🥺，请在小程序首页中报名本次活动😊～';
 		} else if (cntSucc == cntCheckin) {
 			// 同一活动多次报名的情况
-			ret = '您已签到，无须重复签到，请在「个人中心 - 我的活动报名」查看详情~';
+			this.AppError('您已签到，无须重复签到😊，可以在「个人中心 - 我报名的活动」中查看详情~');
 		} else {
 			let where = {
 				ACTIVITY_JOIN_USER_ID: userId,
+				ACTIVITY_JOIN_ACTIVITY_ID: activityId,
 				ACTIVITY_JOIN_IS_CHECKIN: 0,
 				ACTIVITY_JOIN_STATUS: ActivityJoinModel.STATUS.SUCC
 			}
+			let joinOne = await ActivityJoinModel.getOne(where);
+			if (!joinOne) {
+				this.AppError('未找到可签到的报名记录');
+			}
+
 			let data = {
 				ACTIVITY_JOIN_IS_CHECKIN: 1,
 				ACTIVITY_JOIN_CHECKIN_TIME: this._timestamp,
 			}
-			await ActivityJoinModel.edit(where, data);
-			ret = '签到成功，请在「个人中心 - 我的活动报名」查看详情~'
+			await ActivityJoinModel.edit(joinOne._id, data);
+			// 签到成功后增加积分（如果启用了积分系统）
+			let projectConfig = require('../public/project_config.js');
+			let points = projectConfig.POINTS_CONFIG?.CHECKIN_POINTS || 10;
+			if (projectConfig.POINTS_CONFIG && projectConfig.POINTS_CONFIG.ENABLED) {
+				try {
+					let PointsService = require('../service/points_service.js');
+					let pointsService = new PointsService();
+
+					// 取一条报名记录用于积分关联
+					await pointsService.addUserPoints(
+						userId,
+						points,
+						joinOne.ACTIVITY_JOIN_ACTIVITY_ID,
+						joinOne._id,
+						`签到活动：${activity.ACTIVITY_TITLE}`,
+						0 // type: 0=签到获得
+					);
+				} catch (e) {
+					// 不影响签到流程，只记录错误
+					console.error('myJoinSelf - 积分增加失败:', e);
+				}
+			}
+			ret = `签到成功，已增加${points}积分，积分越多可以优先参加后续更稀缺的活动！请在「个人中心 - 我的活动报名」查看详情~`
 		}
 		return {
 			ret

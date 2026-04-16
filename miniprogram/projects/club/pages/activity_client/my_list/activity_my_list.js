@@ -79,13 +79,13 @@ Page({
 			itemList,
 			success: async res => {
 				switch (res.tapIndex) {
-					case 0: { //预览 
+					case 0: { //预览
 						wx.navigateTo({
 							url: '../../activity/detail/activity_detail?id=' + id,
 						});
 						break;
 					}
-					case 1: { //二维码 
+					case 1: { //二维码
 						let title = encodeURIComponent(pageHelper.dataset(e, 'title'));
 						let qr = encodeURIComponent(pageHelper.dataset(e, 'qr'));
 						wx.navigateTo({
@@ -93,7 +93,7 @@ Page({
 						})
 						break;
 					}
-					case 2: { //评论管理  
+					case 2: { //评论管理
 						wx.navigateTo({
 							url: '../../comment/list/comment_list?source=client&id=' + id,
 						})
@@ -105,6 +105,16 @@ Page({
 			},
 			fail: function (res) { }
 		})
+	},
+
+	// 用户端状态按钮 - 只显示提示，不允许修改状态
+	bindStatusMoreTap: async function (e) {
+		wx.showModal({
+			title: '提示',
+			content: '活动状态由管理员审核管理，如需修改活动状态，请及时通知管理员',
+			showCancel: false,
+			confirmText: '我知道了'
+		});
 	},
 
 })

@@ -1,0 +1,10 @@
+{
+	"navigationBarTitleText": "问答历史",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
+	"enablePullDownRefresh": true,
+	"usingComponents": {
+		"cmpt-comm-list": "/components/comm_list"
+	}
+}
+

@@ -46,6 +46,46 @@ Page({
 			return;
 		}
 
+		// 优先使用 ACTIVITY_FORMS 中标题为“活动介绍”的内容作为 Markdown
+		let mdContent = '';
+		if (Array.isArray(activity.ACTIVITY_FORMS)) {
+			let intro = activity.ACTIVITY_FORMS.find(item => item && item.title === '活动介绍');
+			if (intro) {
+				if (typeof intro.val === 'string') {
+					mdContent = intro.val;
+				} else if (Array.isArray(intro.val)) {
+					let mdParts = [];
+					intro.val.forEach(valItem => {
+						if (typeof valItem === 'string') mdParts.push(valItem);
+						else if (valItem && valItem.url) mdParts.push(`![](${valItem.url})`);
+					});
+					mdContent = mdParts.join('\n\n');
+				}
+			}
+		}
+
+		if (!mdContent && activity.ACTIVITY_OBJ) {
+			let desc = activity.ACTIVITY_OBJ.desc;
+			if (typeof desc === 'string') {
+				mdContent = desc;
+			} else if (Array.isArray(desc)) {
+				let mdParts = [];
+				desc.forEach(item => {
+					if (!item) return;
+					if (item.type === 'text' && item.val) {
+						mdParts.push(item.val);
+					} else if (item.type === 'img' && item.val) {
+						mdParts.push(`![](${item.val})`);
+					}
+				});
+				mdContent = mdParts.join('\n\n');
+			}
+		}
+
+		if (mdContent && activity.ACTIVITY_OBJ) {
+			activity.ACTIVITY_OBJ.descMarkdown = mdContent;
+		}
+
 		this.setData({
 			isLoad: true,
 			activity,

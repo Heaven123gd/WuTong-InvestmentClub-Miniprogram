@@ -26,8 +26,18 @@ class ClientActivityController extends BaseProjectAdminController {
 		// 取得数据
 		let input = this.validateData(rules);
 
+		// 判断是否是管理员
+		let isAdmin = false;
+		try {
+			await this.isAdmin();
+			isAdmin = true;
+		} catch (e) {
+			// 不是管理员，是普通用户
+			isAdmin = false;
+		}
+
 		let service = new AdminActivityService();
-		return await service.statusActivity(input.id, input.status);
+		return await service.statusActivity(input.id, input.status, this._userId, isAdmin);
 
 	}
 
@@ -78,10 +88,20 @@ class ClientActivityController extends BaseProjectAdminController {
 		};
 
 		// 取得数据
-		let input = this.validateData(rules); 
-		 
+		let input = this.validateData(rules);
+
+		// 判断是否是管理员
+		let isAdmin = false;
+		try {
+			await this.isAdmin();
+			isAdmin = true;
+		} catch (e) {
+			// 不是管理员，是普通用户
+			isAdmin = false;
+		}
+
 		let service = new AdminActivityService();
-		await service.delActivity(input.id); 
+		await service.delActivity(input.id, this._userId, isAdmin);
 
 	}
 
@@ -235,7 +255,7 @@ class ClientActivityController extends BaseProjectAdminController {
 	/** 发布 */
 	async insertActivity() {
 
-		// 数据校验 
+		// 数据校验
 		let rules = {
 			title: 'must|string|min:2|max:50|name=标题',
 			cateId: 'must|string|name=分类',
@@ -268,9 +288,21 @@ class ClientActivityController extends BaseProjectAdminController {
 		// 内容审核
 		await contentCheck.checkTextMultiAdmin(input);
 
+		// 判断是否是管理员
+		let isAdmin = false;
+		try {
+			await this.isAdmin();
+			isAdmin = true;
+		} catch (e) {
+			// 不是管理员，是普通用户
+			isAdmin = false;
+		}
+
+		console.log('insertActivity controller - userId:', this._userId, 'isAdmin:', isAdmin);
+
 		let service = new AdminActivityService();
 
-		let result = await service.insertActivity(this._userId, input);
+		let result = await service.insertActivity(this._userId, isAdmin, input);
 
 
 		return result;
@@ -312,8 +344,20 @@ class ClientActivityController extends BaseProjectAdminController {
 		// 内容审核
 		await contentCheck.checkTextMultiAdmin(input);
 
+		// 判断是否是管理员
+		let isAdmin = false;
+		try {
+			await this.isAdmin();
+			isAdmin = true;
+		} catch (e) {
+			// 不是管理员，是普通用户
+			isAdmin = false;
+		}
+
+		console.log('editActivity controller - userId:', this._userId, 'isAdmin:', isAdmin);
+
 		let service = new AdminActivityService();
-		let result = service.editActivity(this._userId, input);
+		let result = await service.editActivity(this._userId, isAdmin, input);
 
 
 		return result;

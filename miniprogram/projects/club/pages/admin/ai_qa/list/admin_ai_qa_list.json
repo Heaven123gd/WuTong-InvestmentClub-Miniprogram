@@ -1,0 +1,10 @@
+{
+	"navigationBarTitleText": "AI问答管理",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
+	"enablePullDownRefresh": true,
+	"usingComponents": {
+		"cmpt-comm-list": "/components/comm_list"
+	}
+}
+

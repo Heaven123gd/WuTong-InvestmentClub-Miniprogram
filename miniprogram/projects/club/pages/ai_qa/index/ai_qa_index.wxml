@@ -1,0 +1,137 @@
+
+<!-- 已登录内容 -->
+<view wx:if="{{isLogin}}" class="main-content">
+	<!-- 顶部功能按钮栏 - 固定 -->
+	<view class="action-bar-fixed">
+		<view class="action-bar">
+			<button class="btn-action" bindtap="bindHistoryTap">
+				<text class="icon">📝</text>
+				<text class="text">历史</text>
+			</button>
+			<button class="btn-action" bindtap="bindClearTap">
+				<text class="icon">🗑️</text>
+				<text class="text">清空</text>
+			</button>
+			<button class="btn-action" bindtap="bindNewChatTap">
+				<text class="icon">✨</text>
+				<text class="text">新建</text>
+			</button>
+		</view>
+	</view>
+
+	<!-- 对话区域 -->
+	<scroll-view class="chat-container" scroll-y="true" scroll-into-view="msg-{{messages.length-1}}">
+		<view class="message-list">
+			<block wx:for="{{messages}}" wx:key="index">
+				<view class="message-item {{item.role === 'user' ? 'user' : 'assistant'}}" id="msg-{{index}}">
+					<view class="avatar" bindtap="{{item.role === 'assistant' ? 'onAiAvatarTap' : ''}}">
+						<image wx:if="{{item.role === 'user'}}" src="{{userAvatar}}" mode="aspectFill"></image>
+						<image wx:else src="../../../images/jiqiren.png" mode="aspectFill" class="ai-avatar-clickable"></image>
+					</view>
+					<view class="content-wrapper">
+						<!-- 用户消息：纯文本显示 -->
+						<view wx:if="{{item.role === 'user'}}" class="content {{item.isLoading ? 'loading' : ''}}">{{item.content}}</view>
+
+						<!-- AI 助手消息：使用 Markdown 渲染 -->
+						<view wx:else class="content {{item.isLoading ? 'loading' : ''}}">
+							<!-- 加载中状态：显示思考动画 -->
+							<view wx:if="{{item.isLoading}}" class="loading-content">
+								<view class="loading-icon">💭</view>
+								<text class="loading-text">{{item.content}}</text>
+							</view>
+							<!-- 正常状态：Markdown 渲染 -->
+							<markdown wx:else content="{{item.content}}" useCustomStyle="{{true}}"></markdown>
+						</view>
+
+						<!-- AI 推荐问题 -->
+						<view wx:if="{{item.role === 'assistant' && item.suggestedQuestions && item.suggestedQuestions.length > 0 && !item.isLoading}}" class="suggested-questions">
+							<view class="suggested-list">
+								<view
+									wx:for="{{item.suggestedQuestions}}"
+									wx:key="index"
+									wx:for-item="question"
+									wx:for-index="qIndex"
+									class="suggested-item"
+									bindtap="onSuggestedQuestionTap"
+									data-question="{{question}}"
+									hover-class="suggested-item-hover"
+								>
+									<text class="suggested-text">{{question}}</text>
+								</view>
+							</view>
+						</view>
+
+						<view wx:if="{{item.time}}" class="time">{{item.time}}</view>
+					</view>
+				</view>
+			</block>
+		</view>
+	</scroll-view>
+
+	<!-- 输入区域 - 固定 -->
+	<view class="input-bar-fixed">
+		<view class="input-bar">
+			<textarea
+				class="input-box"
+				placeholder="您想和小助手聊点儿什么呢..."
+				value="{{question}}"
+				bindinput="bindQuestionInput"
+				maxlength="500"
+				auto-height
+				disabled="{{isLoading}}"
+			></textarea>
+			<button
+				class="btn-send"
+				bindtap="bindSendTap"
+				disabled="{{isLoading || !question}}"
+			>
+				{{isLoading ? '发送中...' : '发送'}}
+			</button>
+		</view>
+	</view>
+
+	<!-- 历史对话侧边栏 -->
+	<view class="sidebar-overlay {{showHistorySidebar ? 'show' : ''}}" bindtap="closeSidebar"></view>
+	<view class="sidebar-drawer {{showHistorySidebar ? 'show' : ''}}">
+		<!-- 侧边栏头部 -->
+		<view class="sidebar-header">
+			<view class="sidebar-title">历史对话</view>
+			<view class="sidebar-close" bindtap="closeSidebar">✕</view>
+		</view>
+
+		<!-- 会话列表 -->
+		<scroll-view class="sidebar-content" scroll-y="true">
+			<!-- 空状态 -->
+			<view wx:if="{{conversationList.length === 0}}" class="empty-state">
+				<view class="empty-icon">💬</view>
+				<view class="empty-text">暂无历史对话</view>
+				<view class="empty-hint">开始新对话，创建您的第一条记录</view>
+			</view>
+
+			<!-- 会话列表项 -->
+			<view wx:else>
+				<view
+					wx:for="{{conversationList}}"
+					wx:key="CONVERSATION_ID"
+					class="conversation-item {{item.CONVERSATION_ID === conversationId ? 'active' : ''}}"
+					bindtap="onConversationItemTap"
+					data-conversation-id="{{item.CONVERSATION_ID}}"
+				>
+					<!-- 会话标题 -->
+					<view class="conversation-title">{{item.CONVERSATION_TITLE || '新对话'}}</view>
+
+					<!-- 会话信息 -->
+					<view class="conversation-info">
+						<text class="conversation-time">{{item.timeStr}}</text>
+						<text class="conversation-count">{{item.CONVERSATION_MESSAGE_COUNT}}条消息</text>
+					</view>
+
+					<!-- 最后一条消息预览 -->
+					<view wx:if="{{item.lastMessage}}" class="conversation-preview">
+						{{item.lastMessage}}
+					</view>
+				</view>
+			</view>
+		</scroll-view>
+	</view>
+</view>

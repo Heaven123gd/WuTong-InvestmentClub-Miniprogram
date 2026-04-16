@@ -111,9 +111,15 @@ Page({
 				title: '数据生成中'
 			}
 
+			// 合并必填字段和选填字段
+			let allFields = [
+				...projectSetting.USER_FIELDS,
+				...(projectSetting.USER_FIELDS_OPTIONAL || [])
+			];
+
 			let params = {
 				condition: this.data.condition,
-				fields: projectSetting.USER_FIELDS
+				fields: allFields
 			}
 
 			await cloudHelper.callCloudData('admin/user_data_export', params, options).then(res => {

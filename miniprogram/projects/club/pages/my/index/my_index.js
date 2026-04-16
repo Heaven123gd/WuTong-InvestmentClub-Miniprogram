@@ -13,6 +13,7 @@ const PassportBiz = require('../../../../../comm/biz/passport_biz.js');
 
 Page({
 	data: {
+		points: 0  // 初始化积分
 	},
 
 	/**
@@ -76,10 +77,23 @@ Page({
 			mobile = tel.substr(0, 3) + "****" + tel.substr(7);
 		}
 
+		// 加载用户积分
+		let points = 0;
+		try {
+			let pointsData = await cloudHelper.callCloudData('points/get_user_points', {}, { title: 'bar' });
+			console.log('【积分数据】:', pointsData);
+			if (pointsData && pointsData.points !== undefined) {
+				points = pointsData.points;
+			}
+		} catch (e) {
+			console.error('【加载积分失败】:', e);
+			points = 0;
+		}
 
 		this.setData({
 			user,
-			mobile
+			mobile,
+			points: points
 		})
 	},
 
@@ -104,6 +118,13 @@ Page({
 	 */
 	onShareAppMessage: function () {
 	 
+	},
+
+	// 跳转到积分历史页面
+	goToPoints: function (e) {
+		wx.navigateTo({
+			url: '../points/points_list'
+		});
 	},
 
 	url: function (e) {
@@ -135,5 +156,23 @@ Page({
 			},
 			fail: function (res) { }
 		})
+	},
+
+	// 扫码签到
+	bindScanCheckin: function () {
+		wx.scanCode({
+			onlyFromCamera: true,
+			success: (res) => {
+				if (res && res.path) {
+					let url = res.path.startsWith('/') ? res.path : '/' + res.path;
+					wx.navigateTo({ url });
+				} else {
+					pageHelper.showModal('未识别到签到二维码，请重新扫描', '温馨提示');
+				}
+			},
+			fail: () => {
+				pageHelper.showModal('扫码失败，请重试', '温馨提示');
+			}
+		});
 	}
 })

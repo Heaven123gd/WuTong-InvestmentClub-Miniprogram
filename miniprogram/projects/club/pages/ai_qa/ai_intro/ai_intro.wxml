@@ -1,0 +1,119 @@
+<!--AI 助手介绍页面-->
+<view class="intro-container">
+	<!-- AI 头像和名称 -->
+	<view class="ai-header">
+		<image class="ai-avatar" src="../../../images/jiqiren.png" mode="aspectFill"></image>
+		<view class="ai-name">AI 智能助手</view>
+		<view class="ai-subtitle">基于 Coze Bot 技术</view>
+	</view>
+
+	<!-- 功能介绍 -->
+	<view class="section">
+		<view class="section-title">
+			<view class="icon">✨</view>
+			<text>功能介绍</text>
+		</view>
+		<view class="section-content">
+			<view class="feature-item">
+				<view class="feature-icon">💬</view>
+				<view class="feature-text">
+					<view class="feature-name">智能对话</view>
+					<view class="feature-desc">支持多轮对话，理解上下文语境</view>
+				</view>
+			</view>
+			<view class="feature-item">
+				<view class="feature-icon">📚</view>
+				<view class="feature-text">
+					<view class="feature-name">知识问答</view>
+					<view class="feature-desc">回答各类知识性问题，提供专业解答</view>
+				</view>
+			</view>
+			<view class="feature-item">
+				<view class="feature-icon">💻</view>
+				<view class="feature-text">
+					<view class="feature-name">编程助手</view>
+					<view class="feature-desc">提供代码示例、技术指导和问题解决方案</view>
+				</view>
+			</view>
+			<view class="feature-item">
+				<view class="feature-icon">📝</view>
+				<view class="feature-text">
+					<view class="feature-name">内容创作</view>
+					<view class="feature-desc">协助文案撰写、内容优化和创意建议</view>
+				</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 使用说明 -->
+	<view class="section">
+		<view class="section-title">
+			<view class="icon">📖</view>
+			<text>使用说明</text>
+		</view>
+		<view class="section-content">
+			<view class="guide-item">
+				<view class="guide-number">1</view>
+				<view class="guide-text">在输入框中输入您的问题或需求</view>
+			</view>
+			<view class="guide-item">
+				<view class="guide-number">2</view>
+				<view class="guide-text">点击发送按钮，AI 将开始思考并回复</view>
+			</view>
+			<view class="guide-item">
+				<view class="guide-number">3</view>
+				<view class="guide-text">支持连续对话，AI 会记住上下文内容</view>
+			</view>
+			<view class="guide-item">
+				<view class="guide-number">4</view>
+				<view class="guide-text">可以随时新建对话或查看历史记录</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 技术信息 -->
+	<view class="section">
+		<view class="section-title">
+			<view class="icon">⚙️</view>
+			<text>技术信息</text>
+		</view>
+		<view class="section-content">
+			<view class="info-row">
+				<view class="info-label">技术支持</view>
+				<view class="info-value">Coze Bot API v3</view>
+			</view>
+			<view class="info-row">
+				<view class="info-label">Bot ID</view>
+				<view class="info-value">7572024338069815350</view>
+			</view>
+			<view class="info-row">
+				<view class="info-label">响应模式</view>
+				<view class="info-value">非流式轮询</view>
+			</view>
+			<view class="info-row">
+				<view class="info-label">版本信息</view>
+				<view class="info-value">v1.0.0</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 注意事项 -->
+	<view class="section">
+		<view class="section-title">
+			<view class="icon">⚠️</view>
+			<text>注意事项</text>
+		</view>
+		<view class="section-content">
+			<view class="notice-item">• AI 回复仅供参考，请结合实际情况判断</view>
+			<view class="notice-item">• 请勿输入个人敏感信息或隐私数据</view>
+			<view class="notice-item">• 对话记录会保存在本地，方便查看历史</view>
+			<view class="notice-item">• 如遇问题，可尝试清空对话或新建对话</view>
+		</view>
+	</view>
+
+	<!-- 底部按钮 -->
+	<view class="bottom-actions">
+		<button class="btn-primary" bindtap="goToChat">开始对话</button>
+	</view>
+</view>
+

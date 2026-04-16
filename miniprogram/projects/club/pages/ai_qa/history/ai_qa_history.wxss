@@ -1,0 +1,130 @@
+.main {
+	min-height: 100vh;
+	background-color: #f5f5f5;
+	padding-bottom: 30rpx;
+}
+
+.list-title {
+	padding: 30rpx;
+	font-size: 32rpx;
+	font-weight: bold;
+	display: flex;
+	align-items: center;
+	gap: 16rpx;
+}
+
+.icon-title {
+	width: 8rpx;
+	height: 32rpx;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border-radius: 4rpx;
+}
+
+.load {
+	text-align: center;
+	padding: 20rpx;
+	font-size: 24rpx;
+}
+
+.conversation-list {
+	padding: 0 30rpx;
+	display: flex;
+	flex-direction: column;
+	gap: 30rpx;
+}
+
+.conversation-item {
+	background: white;
+	border-radius: 16rpx;
+	padding: 30rpx;
+	display: flex;
+	flex-direction: column;
+	gap: 20rpx;
+	transition: all 0.2s ease;
+}
+
+.conversation-item:active {
+	transform: scale(0.98);
+	background: #f8f8f8;
+}
+
+.conversation-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20rpx;
+}
+
+.conversation-header .title {
+	flex: 1;
+	font-size: 30rpx;
+	font-weight: bold;
+	color: #333;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.conversation-header .message-count {
+	font-size: 24rpx;
+	color: #999;
+	background: #f0f0f0;
+	padding: 4rpx 12rpx;
+	border-radius: 12rpx;
+	white-space: nowrap;
+}
+
+.conversation-info {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 24rpx;
+	color: #999;
+}
+
+.conversation-info .status {
+	font-size: 22rpx;
+}
+
+.action-bar {
+	display: flex;
+	justify-content: flex-end;
+	gap: 16rpx;
+	padding-top: 16rpx;
+	border-top: 1rpx solid #f0f0f0;
+}
+
+.action-bar button {
+	font-size: 24rpx;
+	padding: 8rpx 24rpx;
+}
+
+.btn-rename {
+	background: #d1ecf1;
+	color: #0c5460;
+}
+
+.btn-del {
+	background: #f8d7da;
+	color: #721c24;
+}
+
+.no-data {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 100rpx 0;
+	color: #999;
+}
+
+.no-data image {
+	width: 300rpx;
+	height: 300rpx;
+	margin-bottom: 30rpx;
+}
+
+.no-data text {
+	font-size: 28rpx;
+}
+

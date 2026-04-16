@@ -3,6 +3,6 @@
 		"cmpt-foot": "/cmpts/biz/foot/foot_cmpt"
 	},
 	"disableScroll": true,
-	"navigationBarBackgroundColor": "#ffffff",
+	"navigationBarBackgroundColor": "#FFFFFF",
 	"navigationBarTextStyle": "black"
 }

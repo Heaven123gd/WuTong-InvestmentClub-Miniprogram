@@ -20,7 +20,7 @@ class BaseProjectService extends BaseService {
 
 		let F = (c) => 'bx_' + c;
 		const INSTALL_CL = 'setup_club';
-		const COLLECTIONS = ['setup', 'admin', 'log', 'news', 'activity', 'activity_join', 'comment', 'fav', 'user'];
+		const COLLECTIONS = ['setup', 'admin', 'log', 'news', 'activity', 'activity_join', 'comment', 'fav', 'user', 'points_history'];
 		const CONST_PIC = '/images/cover.gif';
 
 

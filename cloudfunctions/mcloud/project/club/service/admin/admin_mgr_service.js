@@ -155,7 +155,27 @@ class AdminMgrService extends BaseProjectAdminService {
 
 	/** 删除管理员 */
 	async delMgr(id, myAdminId) {
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 检查是否删除自己
+		let admin = await AdminModel.getOne({ _id: id });
+		if (!admin) {
+			this.AppError('管理员不存在');
+		}
+
+		// 不能删除自己
+		if (id == myAdminId) {
+			this.AppError('不能删除自己的账号');
+		}
+
+		// 不能删除超级管理员（如果当前管理员不是超级管理员）
+		if (admin.ADMIN_TYPE == 1) {
+			this.AppError('不能删除超级管理员');
+		}
+
+		// 删除管理员记录
+		await AdminModel.del({ _id: id });
+
+		// 写日志
+		this.insertLog('删除了管理员「' + admin.ADMIN_NAME + '(' + admin.ADMIN_DESC + ')」', { _id: myAdminId, ADMIN_NAME: 'admin', ADMIN_DESC: '管理员' }, LogModel.TYPE.SYS);
 	}
 
 	/** 添加新的管理员 */
@@ -165,15 +185,75 @@ class AdminMgrService extends BaseProjectAdminService {
 		phone,
 		password
 	}) {
-		//是否重复  
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 检查账号是否重复
+		let whereName = {
+			ADMIN_NAME: name
+		}
+		let cnt = await AdminModel.count(whereName);
+		if (cnt > 0) {
+			this.AppError('该账号已存在');
+		}
 
+		// 检查手机号是否重复（如果提供了手机号）
+		if (phone) {
+			let wherePhone = {
+				ADMIN_PHONE: phone
+			}
+			let phoneCnt = await AdminModel.count(wherePhone);
+			if (phoneCnt > 0) {
+				this.AppError('该手机号已被使用');
+			}
+		}
+
+		// 创建管理员数据
+		let data = {
+			ADMIN_NAME: name,
+			ADMIN_DESC: desc,
+			ADMIN_PHONE: phone || '',
+			ADMIN_PASSWORD: md5Lib.md5(password),
+			ADMIN_STATUS: 1,
+			ADMIN_TYPE: 0, // 默认为普通管理员
+			ADMIN_LOGIN_CNT: 0,
+			ADMIN_LOGIN_TIME: 0
+		}
+
+		// 插入管理员记录
+		let id = await AdminModel.insert(data);
+
+		// 写日志
+		this.insertLog('添加了管理员「' + name + '(' + desc + ')」', { _id: id, ADMIN_NAME: name, ADMIN_DESC: desc }, LogModel.TYPE.SYS);
+
+		return { id };
 	}
 
 	/** 修改状态 */
-	async statusMgr(id, status, myAdminId) {
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
-	} 
+	async statusMgr(id, status, myAdminPhone) {
+		// 检查管理员是否存在
+		let admin = await AdminModel.getOne({ _id: id });
+		if (!admin) {
+			this.AppError('管理员不存在');
+		}
+
+		// 不能修改自己的状态
+		if (admin.ADMIN_PHONE == myAdminPhone) {
+			this.AppError('不能修改自己的状态');
+		}
+
+		// 不能修改超级管理员的状态
+		if (admin.ADMIN_TYPE == 1) {
+			this.AppError('不能修改超级管理员的状态');
+		}
+
+		// 更新状态
+		let data = {
+			ADMIN_STATUS: status
+		}
+		await AdminModel.edit({ _id: id }, data);
+
+		// 写日志
+		let statusDesc = status == 1 ? '启用' : '禁用';
+		this.insertLog(statusDesc + '了管理员「' + admin.ADMIN_NAME + '(' + admin.ADMIN_DESC + ')」', admin, LogModel.TYPE.SYS);
+	}
  
 
 	/** 获取管理员信息 */
@@ -196,14 +276,74 @@ class AdminMgrService extends BaseProjectAdminService {
 		phone,
 		password
 	}) {
+		// 检查管理员是否存在
+		let admin = await AdminModel.getOne({ _id: id });
+		if (!admin) {
+			this.AppError('管理员不存在');
+		}
 
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 检查账号是否与其他管理员重复
+		let whereName = {
+			ADMIN_NAME: name,
+			_id: ['<>', id]
+		}
+		let cnt = await AdminModel.count(whereName);
+		if (cnt > 0) {
+			this.AppError('该账号已被其他管理员使用');
+		}
+
+		// 检查手机号是否与其他管理员重复（如果提供了手机号）
+		if (phone) {
+			let wherePhone = {
+				ADMIN_PHONE: phone,
+				_id: ['<>', id]
+			}
+			let phoneCnt = await AdminModel.count(wherePhone);
+			if (phoneCnt > 0) {
+				this.AppError('该手机号已被其他管理员使用');
+			}
+		}
+
+		// 更新管理员数据
+		let data = {
+			ADMIN_NAME: name,
+			ADMIN_DESC: desc,
+			ADMIN_PHONE: phone || ''
+		}
+
+		// 如果提供了新密码，则更新密码
+		if (password && password.length > 0) {
+			data.ADMIN_PASSWORD = md5Lib.md5(password);
+		}
+
+		// 更新管理员记录
+		await AdminModel.edit({ _id: id }, data);
+
+		// 写日志
+		this.insertLog('修改了管理员「' + name + '(' + desc + ')」', admin, LogModel.TYPE.SYS);
 	}
 
 	/** 修改自身密码 */
 	async pwdtMgr(adminId, oldPassword, password) {
+		// 检查管理员是否存在
+		let admin = await AdminModel.getOne({ _id: adminId });
+		if (!admin) {
+			this.AppError('管理员不存在');
+		}
 
-		this.AppError('[俱乐部]该功能暂不开放，如有需要请加作者微信：cclinux0730');
+		// 验证旧密码是否正确
+		if (admin.ADMIN_PASSWORD != md5Lib.md5(oldPassword)) {
+			this.AppError('旧密码不正确');
+		}
+
+		// 更新密码
+		let data = {
+			ADMIN_PASSWORD: md5Lib.md5(password)
+		}
+		await AdminModel.edit({ _id: adminId }, data);
+
+		// 写日志
+		this.insertLog('修改了自己的密码', admin, LogModel.TYPE.SYS);
 	}
 }
 

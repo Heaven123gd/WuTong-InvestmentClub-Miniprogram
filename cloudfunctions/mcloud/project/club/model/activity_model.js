@@ -68,13 +68,20 @@ ActivityModel.DB_STRUCTURE = {
 ActivityModel.FIELD_PREFIX = "ACTIVITY_";
 
 /**
- * 状态 0=未启用,1=使用中 
+ * 状态 0=未启用,1=使用中,8=审核未过,9=待审核
  */
 ActivityModel.STATUS = {
-	UNUSE: 0,
-	COMM: 1,  
+	UNUSE: 0,      // 未启用/已停止
+	COMM: 1,       // 使用中/审核通过
+	UNCHECK: 8,    // 审核未过，待修改
+	WAIT: 9,       // 待审核
 };
 
-
+ActivityModel.STATUS_DESC = {
+	UNUSE: '已停止',
+	COMM: '正常',
+	UNCHECK: '审核未过',
+	WAIT: '待审核'
+};
 
 module.exports = ActivityModel;

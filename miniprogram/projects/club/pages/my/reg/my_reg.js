@@ -46,11 +46,13 @@ Page({
 			isLoad: true,
 
 			fields: projectSetting.USER_FIELDS,
+			fieldsOptional: projectSetting.USER_FIELDS_OPTIONAL,
 
 			formName: '',
 			formMobile: '',
 			formPic: '',
-			formForms: []
+			formForms: [],
+			formFormsOptional: []
 		});
 	},
 
@@ -121,13 +123,19 @@ Page({
 		try {
 			let data = this.data;
 
-			// 数据校验 
+			// 数据校验
 			data = validate.check(data, projectSetting.USER_CHECK_FORM, this);
 			if (!data) return;
 
+			// 获取必填字段表单数据
 			let forms = this.selectComponent("#cmpt-form").getForms(true);
 			if (!forms) return;
-			data.forms = forms;
+
+			// 获取选填字段表单数据（不进行校验）
+			let formsOptional = this.selectComponent("#cmpt-form-optional").getForms(false);
+
+			// 合并必填和选填字段
+			data.forms = [...forms, ...(formsOptional || [])];
 
 			wx.showLoading({ title: '头像上传中' });
 			let pic = await cloudHelper.transTempPicOne(this.data.formPic, 'user/', '', false);
@@ -147,13 +155,20 @@ Page({
 
 					let callback = () => {
 						if (this.data.retUrl == 'back')
-							wx.navigateBack();
+							//wx.navigateBack();
+							wx.redirectTo({
+								url: '../../about/index/about_index?key=SETUP_GROUP',
+							})
 						else if (this.data.retUrl)
 							wx.redirectTo({
-								url: this.data.retUrl,
+								//url: this.data.retUrl,
+								url: '../../about/index/about_index?key=SETUP_GROUP',
 							})
 						else
-							wx.reLaunch({ url: '../index/my_index' });
+							//wx.reLaunch({ url: '../index/my_index' });
+							wx.redirectTo({
+								url: '../../about/index/about_index?key=SETUP_GROUP',
+							})
 					}
 
 					if (projectSetting.USER_REG_CHECK)
@@ -165,5 +180,15 @@ Page({
 		} catch (err) {
 			console.error(err);
 		}
+	},
+		/**
+	 * 用户点击右上角分享
+	 */
+	onShareAppMessage: function () {
+
+	},
+
+	url: function (e) {
+		pageHelper.url(e, this);
 	}
 })

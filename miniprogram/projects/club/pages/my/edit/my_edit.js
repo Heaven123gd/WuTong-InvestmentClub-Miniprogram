@@ -35,18 +35,41 @@ Page({
 		if (!user)
 			return wx.redirectTo({ url: '../reg/my_reg' });
 
+		// 分离必填和选填字段的数据
+		let requiredFields = projectSetting.USER_FIELDS;
+		let optionalFields = projectSetting.USER_FIELDS_OPTIONAL;
+
+		// 从用户数据中分离必填和选填字段的值
+		let formForms = [];
+		let formFormsOptional = [];
+
+		if (user.USER_FORMS && Array.isArray(user.USER_FORMS)) {
+			let requiredMarks = requiredFields.map(f => f.mark);
+			let optionalMarks = optionalFields.map(f => f.mark);
+
+			user.USER_FORMS.forEach(form => {
+				if (requiredMarks.includes(form.mark)) {
+					formForms.push(form);
+				} else if (optionalMarks.includes(form.mark)) {
+					formFormsOptional.push(form);
+				}
+			});
+		}
+
 		this.setData({
 			isLoad: true,
 			isEdit: true,
 
 			user,
 
-			fields: projectSetting.USER_FIELDS,
+			fields: requiredFields,
+			fieldsOptional: optionalFields,
 
 			formName: user.USER_NAME,
 			formMobile: user.USER_MOBILE,
 			formPic: user.USER_PIC,
-			formForms: user.USER_FORMS
+			formForms: formForms,
+			formFormsOptional: formFormsOptional
 		})
 	},
 
@@ -106,13 +129,19 @@ Page({
 	bindSubmitTap: async function (e) {
 		try {
 			let data = this.data;
-			// 数据校验 
+			// 数据校验
 			data = validate.check(data, projectSetting.USER_CHECK_FORM, this);
 			if (!data) return;
 
+			// 获取必填字段表单数据
 			let forms = this.selectComponent("#cmpt-form").getForms(true);
 			if (!forms) return;
-			data.forms = forms;
+
+			// 获取选填字段表单数据（不进行校验）
+			let formsOptional = this.selectComponent("#cmpt-form-optional").getForms(false);
+
+			// 合并必填和选填字段
+			data.forms = [...forms, ...(formsOptional || [])];
 
 			wx.showLoading({ title: '头像上传中' });
 			let pic = await cloudHelper.transTempPicOne(this.data.formPic, 'user/', '', false);

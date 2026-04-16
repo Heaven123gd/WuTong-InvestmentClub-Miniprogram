@@ -1,8 +1,9 @@
 page {
 	background-color: #f1f1f1;
 
-	--projectColor: #1ad7b9;
-	--projectColorLight: #21E1AE;
+	--projectColor: #485973ff;
+	--projectColorLight: #E6F1FF;
+	--projectColor: #5FA9FF;
 	--projectCompareColor: #FF003D;
 
 	/*#### 父组件日历颜色定义*/

@@ -1,0 +1,74 @@
+<view class="main">
+	<cmpt-comm-list id="cmpt-comm-list"
+		source="ai_conversation/my_list"
+		search="{{search}}"
+		sortMenus="{{sortMenus}}"
+		sortItems="{{sortItems}}"
+		topBottom="50"
+		bind:list="bindCommListCmpt">
+
+		<view slot="searchEnd">
+			<view class="list-title">
+				<text class="icon-title"></text>我的对话历史
+			</view>
+		</view>
+
+		<view wx:if="{{dataList && dataList.total}}" class="load text-grey">共有{{dataList.total}}个会话</view>
+
+		<view class="conversation-list">
+			<view class="conversation-item card-project shadow-project"
+				wx:for="{{dataList.list}}"
+				wx:key="index"
+				bindtap="bindConversationTap"
+				data-id="{{item.CONVERSATION_ID}}">
+
+				<!-- 会话标题 -->
+				<view class="conversation-header">
+					<view class="title">💬 {{item.CONVERSATION_TITLE}}</view>
+					<view class="message-count">{{item.CONVERSATION_MESSAGE_COUNT}}条消息</view>
+				</view>
+
+				<!-- 会话信息 -->
+				<view class="conversation-info">
+					<view class="time">{{item.CONVERSATION_EDIT_TIME}}</view>
+					<view class="status">
+						<text wx:if="{{item.CONVERSATION_STATUS === 1}}">✅ 正常</text>
+						<text wx:if="{{item.CONVERSATION_STATUS === 2}}">📦 已归档</text>
+					</view>
+				</view>
+
+				<!-- 操作按钮 -->
+				<view class="action-bar" catchtap="stopPropagation">
+					<button
+						class="btn-rename"
+						size="mini"
+						bindtap="bindRenameTap"
+						data-id="{{item.CONVERSATION_ID}}"
+						data-idx="{{index}}"
+						data-title="{{item.CONVERSATION_TITLE}}"
+					>
+						✏️ 重命名
+					</button>
+					<button
+						class="btn-del"
+						size="mini"
+						bindtap="bindDelTap"
+						data-id="{{item.CONVERSATION_ID}}"
+						data-idx="{{index}}"
+					>
+						🗑️ 删除
+					</button>
+				</view>
+			</view>
+		</view>
+
+		<view slot="end">
+			<view wx:if="{{!dataList || dataList.total == 0}}" class="no-data">
+				<image src="/images/no-data.png" mode="aspectFit"></image>
+				<text>暂无对话记录</text>
+			</view>
+		</view>
+
+	</cmpt-comm-list>
+</view>
+

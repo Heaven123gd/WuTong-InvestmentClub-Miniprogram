@@ -25,8 +25,10 @@ Page({
 			title: 'bar'
 		}
 		await cloudHelper.callCloudSumbit('home/list', {}, opts).then(res => {
+			let vouchList = res.data.hotList || [];
 			this.setData({
-				...res.data
+				...res.data,
+				vouchList
 			});
 		})
 	},

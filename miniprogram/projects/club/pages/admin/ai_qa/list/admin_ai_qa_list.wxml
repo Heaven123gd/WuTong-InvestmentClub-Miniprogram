@@ -1,0 +1,100 @@
+<view class="main">
+	<cmpt-comm-list id="cmpt-comm-list" 
+		source="admin/ai_qa_list" 
+		search="{{search}}" 
+		sortMenus="{{sortMenus}}" 
+		sortItems="{{sortItems}}" 
+		topBottom="50" 
+		bind:list="bindCommListCmpt">
+
+		<view slot="searchEnd">
+			<view class="list-title">
+				<text class="icon-title"></text>AI问答管理
+			</view>
+		</view>
+
+		<view wx:if="{{dataList && dataList.total}}" class="load text-grey">共有{{dataList.total}}条记录</view>
+
+		<view class="qa-list">
+			<view class="qa-item card-project shadow-project" wx:for="{{dataList.list}}" wx:key="index">
+				<!-- 用户信息 -->
+				<view class="user-info">
+					<text class="user-name">👤 {{item.AI_QA_USER_NAME}}</text>
+					<text class="status {{item.AI_QA_STATUS === 1 ? 'normal' : 'blocked'}}">
+						{{item.statusDesc}}
+					</text>
+				</view>
+
+				<!-- 问题 -->
+				<view class="question">
+					<view class="label">问题：</view>
+					<view class="content">{{item.AI_QA_QUESTION}}</view>
+				</view>
+
+				<!-- 回答 -->
+				<view class="answer">
+					<view class="label">回答：</view>
+					<view class="content">{{item.AI_QA_ANSWER}}</view>
+				</view>
+
+				<!-- 信息栏 -->
+				<view class="info-bar">
+					<text>{{item.AI_QA_ADD_TIME}}</text>
+					<text wx:if="{{item.AI_QA_RATING > 0}}">⭐ {{item.AI_QA_RATING}}分</text>
+					<text>👁 {{item.AI_QA_VIEW_CNT}}次</text>
+				</view>
+
+				<!-- 操作按钮 -->
+				<view class="action-bar">
+					<button 
+						class="btn-detail" 
+						size="mini" 
+						bindtap="bindDetailTap" 
+						data-id="{{item._id}}"
+					>
+						详情
+					</button>
+					<button 
+						wx:if="{{item.AI_QA_STATUS === 1}}"
+						class="btn-block" 
+						size="mini" 
+						bindtap="bindStatusTap" 
+						data-id="{{item._id}}" 
+						data-idx="{{index}}"
+						data-status="2"
+					>
+						屏蔽
+					</button>
+					<button 
+						wx:if="{{item.AI_QA_STATUS === 2}}"
+						class="btn-unblock" 
+						size="mini" 
+						bindtap="bindStatusTap" 
+						data-id="{{item._id}}" 
+						data-idx="{{index}}"
+						data-status="1"
+					>
+						解除屏蔽
+					</button>
+					<button 
+						class="btn-del" 
+						size="mini" 
+						bindtap="bindDelTap" 
+						data-id="{{item._id}}" 
+						data-idx="{{index}}"
+					>
+						删除
+					</button>
+				</view>
+			</view>
+		</view>
+
+		<view slot="end">
+			<view wx:if="{{!dataList || dataList.total == 0}}" class="no-data">
+				<text>暂无问答记录</text>
+			</view>
+		</view>
+
+	</cmpt-comm-list>
+</view>
+

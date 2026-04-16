@@ -1,5 +1,25 @@
 @import "../../../style/skin.wxss";
 
+page {
+	background-color: transparent;
+}
+
+.background-container {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.background-container image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
 .main {
 	padding: 0rpx !important;
 }

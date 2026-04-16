@@ -27,7 +27,10 @@ UserModel.DB_STRUCTURE = {
 	USER_OBJ: 'object|true|default={}', 
 
 	USER_LOGIN_CNT: 'int|true|default=0|comment=登陆次数',
-	USER_LOGIN_TIME: 'int|false|comment=最近登录时间', 
+	USER_LOGIN_TIME: 'int|false|comment=最近登录时间',
+
+	USER_POINTS: 'int|true|default=0|comment=用户当前总积分',
+	USER_POINTS_TOTAL: 'int|true|default=0|comment=用户历史总积分',
 
 	USER_ADD_TIME: 'int|true',
 	USER_ADD_IP: 'string|false',
